@@ -1,0 +1,81 @@
+{
+  "name": "t3-code",
+  "title": "T3 Code",
+  "description": "Ask T3 Code quick questions from Vicinae through the t3 CLI and read the answer in place.",
+  "icon": "t3-code.png",
+  "author": "vincent",
+  "license": "MIT",
+  "version": "0.1.0",
+  "private": true,
+  "platforms": [
+    "Linux"
+  ],
+  "categories": [
+    "Developer Tools"
+  ],
+  "commands": [
+    {
+      "name": "ask-t3",
+      "title": "Ask T3",
+      "subtitle": "T3 Code",
+      "description": "Ask a quick question in a new T3 Code thread and read the answer here.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "cliPath",
+      "type": "textfield",
+      "required": false,
+      "title": "T3 CLI Path",
+      "default": "",
+      "description": "Path to the t3 CLI. Empty uses ~/.t3/bin/t3, written by the desktop app, then t3 on PATH.",
+      "placeholder": "~/.t3/bin/t3"
+    },
+    {
+      "name": "scratchFolder",
+      "type": "textfield",
+      "required": false,
+      "title": "Scratch Project Folder",
+      "default": "~/.t3/scratch",
+      "description": "Project folder Ask T3 uses by default; any path inside a T3 project works.",
+      "placeholder": "~/.t3/scratch"
+    },
+    {
+      "name": "defaultModel",
+      "type": "textfield",
+      "required": false,
+      "title": "Default Model",
+      "default": "claudeAgent|claude-haiku-5-5",
+      "description": "Provider instance and model Ask T3 picks by default, as <instanceId>|<model>.",
+      "placeholder": "claudeAgent|claude-haiku-5-5"
+    },
+    {
+      "name": "titlePrefix",
+      "type": "textfield",
+      "required": false,
+      "title": "Thread Title Prefix",
+      "default": "[vicinae]",
+      "description": "Prepended to every thread Ask T3 creates, so they are easy to find and clean up in T3 Code. Empty disables it.",
+      "placeholder": "[vicinae]"
+    }
+  ],
+  "scripts": {
+    "build": "vici build",
+    "dev": "vici develop",
+    "lint": "vici lint && oxlint src",
+    "typecheck": "tsc --noEmit",
+    "fmt": "oxfmt src"
+  },
+  "dependencies": {
+    "@vicinae/api": "0.30.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.1.17",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "typescript": "7.0.2"
+  }
+}
