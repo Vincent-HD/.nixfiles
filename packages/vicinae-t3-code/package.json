@@ -29,8 +29,8 @@
       "required": false,
       "title": "T3 CLI Path",
       "default": "",
-      "description": "Path to the t3 CLI. Empty uses ~/.t3/bin/t3, written by the desktop app, then t3 on PATH.",
-      "placeholder": "~/.t3/bin/t3"
+      "description": "Path to the t3 CLI. Empty uses t3 on PATH.",
+      "placeholder": "t3"
     },
     {
       "name": "scratchFolder",

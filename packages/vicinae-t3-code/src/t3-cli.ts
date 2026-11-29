@@ -1,6 +1,5 @@
 import { execFile } from "node:child_process";
-import { access, readFile } from "node:fs/promises";
-import { constants } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { getPreferenceValues } from "@vicinae/api";
@@ -10,8 +9,6 @@ import { z } from "zod";
  * machine's owner, so the extension needs no token, origin or protocol handling. */
 
 export const RUNTIME_DIR = join(homedir(), ".t3", "userdata");
-// The desktop app writes this shim; it runs the CLI bundled with the installed app.
-const DESKTOP_CLI_SHIM = join(homedir(), ".t3", "bin", "t3");
 
 export const expandHome = (path: string) =>
   path === "~" || path.startsWith("~/") ? join(homedir(), path.slice(1)) : path;
@@ -19,18 +16,9 @@ export const expandHome = (path: string) =>
 export const errorMessage = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
 
-const isExecutable = (path: string) =>
-  access(path, constants.X_OK).then(
-    () => true,
-    () => false,
-  );
-
-/** The preference wins, then the desktop app's shim, then whatever `t3` is on PATH. */
-const resolveCli = async () => {
-  const configured = getPreferenceValues<Preferences>().cliPath?.trim();
-  if (configured) return expandHome(configured);
-  return (await isExecutable(DESKTOP_CLI_SHIM)) ? DESKTOP_CLI_SHIM : "t3";
-};
+/** The preference wins, then `t3` on PATH. The desktop app's ~/.t3/bin/t3 shim is skipped:
+ * on NixOS it runs the AppImage binary outside its FHS environment, so it cannot start. */
+const resolveCli = () => expandHome(getPreferenceValues<Preferences>().cliPath?.trim() || "t3");
 
 const RunResult = z.object({
   threadId: z.string(),
@@ -48,7 +36,7 @@ const runCli = async (input: {
   message: string;
   signal: AbortSignal;
 }): Promise<RunResult> => {
-  const cli = await resolveCli();
+  const cli = resolveCli();
   return new Promise((resolve, reject) => {
     const child = execFile(
       cli,
@@ -75,7 +63,7 @@ const runCli = async (input: {
         if (error && "code" in error && error.code === "ENOENT") {
           reject(
             new Error(
-              `Cannot find the t3 CLI (${cli}). Open T3 Code once, or set the T3 CLI Path preference.`,
+              `Cannot find the t3 CLI (${cli}). Install it on PATH, or set the T3 CLI Path preference.`,
             ),
           );
           return;
