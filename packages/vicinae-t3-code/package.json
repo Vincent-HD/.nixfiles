@@ -19,7 +19,15 @@
       "title": "Ask T3",
       "subtitle": "T3 Code",
       "description": "Ask a quick question in a new T3 Code thread and read the answer here.",
-      "mode": "view"
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "question",
+          "type": "text",
+          "placeholder": "Question",
+          "required": false
+        }
+      ]
     }
   ],
   "preferences": [

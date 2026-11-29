@@ -4,6 +4,7 @@ import {
   Detail,
   Form,
   Icon,
+  type LaunchProps,
   LocalStorage,
   Toast,
   getPreferenceValues,
@@ -288,7 +289,10 @@ const AskForm = (props: { setup: Setup }) => {
   );
 };
 
-const AskT3 = () => {
+/** A question typed in the root search (the argument, or the fallback text) is asked
+ * right away with the last preset; without one, the form opens. */
+const AskT3 = (props: LaunchProps<{ arguments: Arguments.AskT3 }>) => {
+  const question = (props.arguments?.question || props.fallbackText || "").trim();
   const [setup, setSetup] = useState<Setup>();
 
   useEffect(() => {
@@ -301,8 +305,14 @@ const AskT3 = () => {
     };
   }, []);
 
-  if (!setup) return <Form isLoading navigationTitle="Ask T3" />;
-  return <AskForm setup={setup} />;
+  if (!setup)
+    return question ? (
+      <Detail isLoading markdown="" />
+    ) : (
+      <Form isLoading navigationTitle="Ask T3" />
+    );
+  if (!question) return <AskForm setup={setup} />;
+  return <AnswerView request={{ kind: "new", prompt: question, ...setup.preset }} />;
 };
 
 export default AskT3;
