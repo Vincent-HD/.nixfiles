@@ -230,6 +230,15 @@
       "row": 5,
       "small": true,
       "w": 1
+    },
+    {
+      "col": 6,
+      "enabled": true,
+      "h": 1,
+      "id": "power",
+      "row": 5,
+      "small": true,
+      "w": 1
     }
   ],
   "currentThemeCategory": "registry",

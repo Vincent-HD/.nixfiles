@@ -169,6 +169,8 @@
         tuyau = pkgs.callPackage ../packages/tuyau {
           packageUpdater = packageUpdater;
         };
+        # Local Vicinae extension that asks the T3 Code server and renders the answer.
+        vicinae-t3-code = pkgs.callPackage ../packages/vicinae-t3-code { };
         persist-dms = mkBunRunner "persist-dms" ../scripts/persist-dms.ts;
         gpu-burn = cudaPkgs.gpu-burn;
       }

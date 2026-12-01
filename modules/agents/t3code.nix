@@ -54,9 +54,24 @@
           ln -s t3code "$out/bin/z-code"
         '';
       };
+
+      # The desktop app's ~/.t3/bin/t3 shim runs the raw AppImage binary, which cannot find its
+      # libraries outside the FHS environment. This `t3` runs the same bundled CLI inside it.
+      t3Cli = pkgs.writeShellApplication {
+        name = "t3";
+        text = ''
+          export ELECTRON_RUN_AS_NODE=1
+          export T3CODE_HOME="''${T3CODE_HOME:-$HOME/.t3}"
+          export T3CODE_CLI_PATH="$0"
+          exec ${lib.getExe t3codePackage} ${t3codePackage.extracted}/resources/app.asar/apps/server/dist/bin.mjs "$@"
+        '';
+      };
     in
     {
       config = {
+        # Put the t3 CLI on PATH for terminals and the Vicinae extension (Linux only).
+        home.packages = lib.optional isLinux t3Cli;
+
         # Merge declared preferences into writable files so UI edits remain possible.
         programs.t3code = {
           enable = true;
