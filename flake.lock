@@ -1000,17 +1000,17 @@
     "z-code": {
       "flake": false,
       "locked": {
-        "lastModified": 1796317638,
-        "narHash": "sha256-XyAVOdkPfDYLkGwsZdGblZ93rvZfQ4d0fwmdj8UGt4A=",
+        "lastModified": 1796319727,
+        "narHash": "sha256-vnNMopD8jIxkCGHYiNy/GZaV1eF402+dacTX6Qcohpw=",
         "owner": "Vincent-HD",
         "repo": "zcode",
-        "rev": "620c5c2cf895cf3d0f383fa5956ee8aeac87bd5a",
+        "rev": "0cf08275ab40ffc5066b2e700e268dfc64d3abea",
         "type": "github"
       },
       "original": {
         "owner": "Vincent-HD",
         "repo": "zcode",
-        "rev": "620c5c2cf895cf3d0f383fa5956ee8aeac87bd5a",
+        "rev": "0cf08275ab40ffc5066b2e700e268dfc64d3abea",
         "type": "github"
       }
     }
