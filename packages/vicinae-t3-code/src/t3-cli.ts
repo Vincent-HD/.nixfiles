@@ -95,6 +95,7 @@ export const startThread = (input: {
   title: string;
   provider?: string;
   model?: string;
+  effort?: string;
   wait: boolean;
   signal: AbortSignal;
 }) =>
@@ -109,7 +110,13 @@ export const startThread = (input: {
       "--title",
       input.title,
       ...(input.provider && input.model
-        ? ["--provider", input.provider, "--model", input.model]
+        ? [
+            "--provider",
+            input.provider,
+            "--model",
+            input.model,
+            ...(input.effort ? ["--option", `effort=${input.effort}`] : []),
+          ]
         : []),
       ...(input.wait ? ["--wait"] : []),
       "--json",

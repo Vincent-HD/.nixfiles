@@ -143,6 +143,7 @@ const AnswerView = (props: { request: AnswerRequest }) => {
         }),
         provider: selection?.instanceId,
         model: selection?.model,
+        effort: getPreferenceValues<Preferences>().effort || undefined,
         wait: !props.request.openInT3,
         signal: controller.signal,
       });

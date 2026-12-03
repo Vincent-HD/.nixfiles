@@ -59,6 +59,20 @@
       "placeholder": "claudeAgent|claude-haiku-5-5"
     },
     {
+      "name": "effort",
+      "type": "dropdown",
+      "required": false,
+      "title": "Effort",
+      "default": "low",
+      "description": "Reasoning effort for new threads. Low answers fastest; Model Default leaves it to T3 Code.",
+      "data": [
+        { "title": "Low", "value": "low" },
+        { "title": "Medium", "value": "medium" },
+        { "title": "High", "value": "high" },
+        { "title": "Model Default", "value": "" }
+      ]
+    },
+    {
       "name": "titlePrefix",
       "type": "textfield",
       "required": false,
