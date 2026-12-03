@@ -36,6 +36,16 @@
         "org.freedesktop.impl.portal.Access" = [ "gtk" ];
         "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
         "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+        # Pin the interfaces only the GNOME portal implements, instead of relying
+        # on its deprecated `UseIn` auto-selection.
+        "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+        "org.freedesktop.impl.portal.RemoteDesktop" = [ "gnome" ];
+        "org.freedesktop.impl.portal.InputCapture" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Clipboard" = [ "gnome" ];
+        "org.freedesktop.impl.portal.GlobalShortcuts" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Background" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Usb" = [ "gnome" ];
       };
 
       # The xdg-desktop-portal-gnome impl ships with `UseIn=gnome`, so the
