@@ -56,6 +56,7 @@
         {
           "enabled": true,
           "id": "workspaceSwitcher",
+          "maxWorkspaceIcons": 10,
           "showOccupiedWorkspacesOnly": true,
           "showWorkspaceApps": true,
           "workspaceIndicatorCompact": true,
@@ -245,6 +246,9 @@
   "currentThemeName": "custom",
   "customThemeFile": "~/.config/dms/themes/crimsonVoltage/theme.json",
   "density": "compact",
+  "dmsWindowsFloatingSeeded": [
+    "niri"
+  ],
   "interfaceStyle": "classic",
   "niriLayoutBorderSize": 2,
   "registryThemeVariants": {
