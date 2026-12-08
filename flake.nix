@@ -151,7 +151,7 @@
 
     # Keep Z Code on the exact reviewed fork commit; its Nix package reuses this flake's pkgs.
     z-code = {
-      url = "github:Vincent-HD/zcode/b30339371b30d5c6166a7aaf019575161e908667";
+      url = "github:Vincent-HD/zcode/db82d7046aac5046117eaddac44f74b11cd104d7";
       flake = false;
     };
 
