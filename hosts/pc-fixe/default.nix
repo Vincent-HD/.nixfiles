@@ -32,6 +32,7 @@ in
       nixos.localSend
       nixos.androidPhone
       nixos.tailscale
+      nixos.ps5Streamer
 
       # ── Home Manager integration ─────────────────────────
       inputs.home-manager.nixosModules.home-manager
@@ -41,6 +42,9 @@ in
           interface = "enp4s0";
           ipv4Subnet = "192.168.1.0/24";
         };
+
+        # PS5 reaches the stream interceptor over the wired home network.
+        custom.ps5Streamer.interface = "enp4s0";
 
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
