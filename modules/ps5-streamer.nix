@@ -145,9 +145,13 @@ in
             watch)
               # Fixed window title and app id so the window is easy to pick in Equibop's screen share.
               # low-latency probes for only 0.1 s and misses the video track; 1 s only delays startup.
+              # Audio goes to a silent sink: the PS5 is already heard directly, while Equibop can still
+              # capture mpv's own output stream.
               systemctl is-active --quiet ps5-streamer.target || systemctl start ps5-streamer.target
               exec mpv \
                 --profile=low-latency \
+                --ao=pipewire \
+                --audio-device=pipewire/ps5_stream_silent \
                 --demuxer-lavf-analyzeduration=1 \
                 --cache=no \
                 --force-window=immediate \
@@ -187,6 +191,27 @@ in
 
       config = {
         environment.systemPackages = [ controlCommand ];
+
+        # Silent sink for `ps5-streamer watch`; lowest priority so it never becomes the default output.
+        services.pipewire.configPackages = [
+          (pkgs.writeTextDir "share/pipewire/pipewire.conf.d/40-ps5-stream-silent-sink.conf" ''
+            context.objects = [
+              {
+                factory = adapter
+                args = {
+                  factory.name = support.null-audio-sink
+                  node.name = "ps5_stream_silent"
+                  node.description = "PS5 stream (silent)"
+                  media.class = "Audio/Sink"
+                  object.linger = true
+                  priority.session = 0
+                  priority.driver = 0
+                  audio.position = [ FL FR ]
+                }
+              }
+            ]
+          '')
+        ];
 
         # Grouping target: started only on demand through `ps5-streamer start`.
         systemd.targets.ps5-streamer = {
