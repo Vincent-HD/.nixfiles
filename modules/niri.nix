@@ -32,7 +32,11 @@
       # use the common portals.conf rather than a niri-specific config file.
       xdg.portal.config.common = {
         default = [ "gtk" ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+        # Dux Files serves open/save dialogs; GTK takes over when dfiles is not installed.
+        "org.freedesktop.impl.portal.FileChooser" = [
+          "dfiles"
+          "gtk"
+        ];
         "org.freedesktop.impl.portal.Access" = [ "gtk" ];
         "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
         "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];

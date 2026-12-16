@@ -21,6 +21,7 @@ in
       nixos.portless
       nixos.printing
       nixos.gparted
+      nixos.duxFiles
       nixos.windowsMounts
       nixos.fonts
       nixos.sunshine
@@ -78,7 +79,7 @@ in
             hm.lazydocker
             hm.equibop
             hm.browser
-            hm.thunar
+            hm.duxFiles
             hm.spotifast
             hm.vicinae
             hm.bitwarden
