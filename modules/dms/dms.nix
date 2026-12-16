@@ -241,7 +241,8 @@ in
         "DMS_SCREENSHOT_EDITOR=satty"
         "QT_QPA_PLATFORMTHEME=gtk3"
         "QT_QPA_PLATFORMTHEME_QT6=gtk3"
-        "PATH=${config.home.profileDirectory}/bin:/run/current-system/sw/bin:/run/wrappers/bin"
+        # libnotify provides notify-send for the Notifications settings "Preview" button.
+        "PATH=${config.home.profileDirectory}/bin:${pkgs.libnotify}/bin:/run/current-system/sw/bin:/run/wrappers/bin"
       ];
     };
 }

@@ -10,6 +10,7 @@
       "id": "default",
       "innerPadding": 4,
       "island": true,
+      "islandNotificationPopups": true,
       "leftWidgets": [
         {
           "enabled": true,
