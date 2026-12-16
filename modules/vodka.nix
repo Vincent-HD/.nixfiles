@@ -48,7 +48,10 @@
 
           # The launcher requires real files for itself, vodka.exe, shader-replace/ and linux/,
           # all in one writable directory, so copy each release there once.
-          if [ "$(cat "$stamp" 2>/dev/null || true)" != "$runtime $launcher" ]; then
+          # Also recopy when a required file was replaced by a link, which the launcher rejects.
+          if [ "$(cat "$stamp" 2>/dev/null || true)" != "$runtime $launcher" ] \
+            || [ -L "$app/vodka.exe" ] || [ -L "$app/shader-replace" ] || [ -L "$app/linux" ] \
+            || [ -L "$app/linux/run.sh" ] || [ -L "$app/linux/setup.sh" ] || [ -L "$app/linux/common.sh" ]; then
             mkdir -p "$app"
             for entry in "$runtime"/*; do
               rm -rf "''${app:?}/''${entry##*/}"
