@@ -137,9 +137,8 @@ in
                 resolution = "3440x1440";
                 skipIntro = true;
                 streamBudget = null;
-                # Unlike Windows, the NVIDIA Linux driver cannot page VRAM out to system RAM:
-                # running out removes the device. Leave the desktop ~3 GiB of the 12 GiB card.
-                cardBudget = 9000;
+                # Allow the whole 12 GiB card; the system's lower budget still applies.
+                cardBudget = 12288;
                 keptMipsMb = null;
                 ultimateEdition = true;
                 viceCityPack = true;
