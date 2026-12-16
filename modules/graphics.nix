@@ -2,7 +2,7 @@
 {
   # NixOS side: NVIDIA GPU
   config.flake.modules.nixos.graphics =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     let
       lactSettings = builtins.fromJSON (builtins.readFile ./graphics/assets/lact-settings.json);
     in
@@ -11,6 +11,9 @@
       hardware.graphics.extraPackages = [ pkgs.nvidia-vaapi-driver ];
       services.xserver.videoDrivers = [ "nvidia" ];
       hardware.nvidia.open = true;
+      # Stay on the 580 branch: 615/620 fail GPU VA mappings (intermapRegisterDmaMapping, then
+      # Xid 13/109) under vkd3d-proton titles such as VODKA (skuza-oss/vodka#1203, #1050).
+      hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
 
       # Provide the local LACT daemon and GUI for controlled NVIDIA tuning.
       services.lact.enable = true;

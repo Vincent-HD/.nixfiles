@@ -115,9 +115,6 @@ in
               # VODKA caps shader compile workers at 8 on 32 GiB of RAM; 12 also uses the
               # 5800X's SMT threads while leaving headroom for ~1.5 GiB per worker.
               LARP_PIPELINE_WORKERS = "12";
-              # Have vkd3d-proton log the faulting allocation when the GPU device is removed.
-              VKD3D_CONFIG = "pipeline_library_app_cache,fault";
-              VKD3D_DEBUG = "err";
             };
             launcherSettings = {
               # Blank paths follow LARP_GAME_EXE, LARP_LINUX_DATA and the bundled runtime.
@@ -136,13 +133,11 @@ in
                 pins = { };
               };
               launch = {
-                # Series S while chasing the NVIDIA 620 device removals (upstream #1203, #1050).
-                console = "series-s";
+                console = "series-x";
                 resolution = "3440x1440";
                 skipIntro = true;
                 streamBudget = null;
-                # Allow the whole 12 GiB card; the system's lower budget still applies.
-                cardBudget = 12288;
+                cardBudget = null;
                 keptMipsMb = null;
                 ultimateEdition = true;
                 viceCityPack = true;
@@ -164,7 +159,7 @@ in
                 asyncCompute = true;
                 weatherFix = false;
                 rainFix = false;
-                gpuCrashDiagnostics = true;
+                gpuCrashDiagnostics = false;
                 dsInput = "auto";
                 dsTriggers = true;
                 dsTriggerStrength = "strong";
