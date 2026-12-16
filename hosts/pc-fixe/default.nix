@@ -112,6 +112,9 @@ in
               # Expose DXVK-NVAPI so DLSS, Reflex and Streamline reach the NVIDIA driver.
               PROTON_ENABLE_NVAPI = "1";
               LARP_LINUX_DATA = "/mnt/windows/Games/VODKA/data";
+              # VODKA caps shader compile workers at 8 on 32 GiB of RAM; 12 also uses the
+              # 5800X's SMT threads while leaving headroom for ~1.5 GiB per worker.
+              LARP_PIPELINE_WORKERS = "12";
             };
             launcherSettings = {
               # Blank paths follow LARP_GAME_EXE, LARP_LINUX_DATA and the bundled runtime.
