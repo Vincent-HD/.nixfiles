@@ -97,86 +97,9 @@ in
             hm.wifiAudioStreaming
             hm.ghostty
             hm.tuyau
-            hm.vodka
           ];
 
           home.packages = [ inputs.self.packages.x86_64-linux.crosspipe ];
-
-          # VODKA plays the Xbox dump kept on the Windows partition, shares the Windows install's
-          # saves and settings.ini, reuses its downloaded runtimes, and starts from the Windows
-          # launcher's options (C:\Games\VODKA\launcher-config.json) for a like-for-like comparison.
-          custom.vodka = {
-            gameExecutable = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX/game_scarlett_master.exe";
-            runtimesDirectory = "/mnt/windows/Games/VODKA";
-            environment = {
-              # Expose DXVK-NVAPI so DLSS, Reflex and Streamline reach the NVIDIA driver.
-              PROTON_ENABLE_NVAPI = "1";
-              LARP_LINUX_DATA = "/mnt/windows/Games/VODKA/data";
-              # VODKA caps shader compile workers at 8 on 32 GiB of RAM; 12 also uses the
-              # 5800X's SMT threads while leaving headroom for ~1.5 GiB per worker.
-              LARP_PIPELINE_WORKERS = "12";
-            };
-            launcherSettings = {
-              # Blank paths follow LARP_GAME_EXE, LARP_LINUX_DATA and the bundled runtime.
-              paths = {
-                gameDir = "";
-                larpExe = "";
-                dataDir = "";
-                cacheDir = "";
-                bindings = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX/bindings.ini";
-                shaderReplace = "";
-                modsDir = "";
-              };
-              # No pins: inherit settings.ini like Windows (Linux otherwise pins frame generation off).
-              linux = {
-                runner = "proton";
-                pins = { };
-              };
-              launch = {
-                console = "series-x";
-                resolution = "3440x1440";
-                skipIntro = true;
-                streamBudget = null;
-                cardBudget = null;
-                keptMipsMb = null;
-                ultimateEdition = true;
-                viceCityPack = true;
-                dlssPreset = "default";
-                dlssInt8 = "auto-performance";
-                rt = "hardware";
-                mipBias = null;
-                subrenderWorkers = 8;
-                lazyPipelines = false;
-                prepareMode = "full";
-                perfOverlay = false;
-                hidePipelineBanner = false;
-                autoMinimize = true;
-                gameLanguage = "auto";
-                ultrawide = true;
-                disableNativeMods = false;
-                allowTearing = true;
-                vsync = false;
-                asyncCompute = true;
-                weatherFix = false;
-                rainFix = false;
-                gpuCrashDiagnostics = false;
-                dsInput = "auto";
-                dsTriggers = true;
-                dsTriggerStrength = "strong";
-                dsLightbar = "dynamic";
-                dsHaptics = true;
-                dstorageCacheGb = null;
-                useMfgUnlocker = true;
-                mfgUnlocker = "";
-              };
-              theme = {
-                preset = "ember";
-                colors = { };
-              };
-              language = "auto";
-              rememberWindowState = true;
-            };
-          };
 
           custom.niri.audioBinds = {
             volumeUpKey = "XF86AudioRaiseVolume";
