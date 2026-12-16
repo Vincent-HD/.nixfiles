@@ -177,6 +177,10 @@
         vodka = pkgs.callPackage ../packages/vodka {
           packageUpdater = packageUpdater;
         };
+        # VODKA's Tauri launcher built from the runtime's release tag.
+        vodka-launcher = pkgs.callPackage ../packages/vodka-launcher {
+          packageUpdater = packageUpdater;
+        };
         # Local Vicinae extension that asks the T3 Code server and renders the answer.
         vicinae-t3-code = pkgs.callPackage ../packages/vicinae-t3-code { };
         persist-dms = mkBunRunner "persist-dms" ../scripts/persist-dms.ts;

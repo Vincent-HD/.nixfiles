@@ -103,37 +103,75 @@ in
           home.packages = [ inputs.self.packages.x86_64-linux.crosspipe ];
 
           # VODKA plays the Xbox dump kept on the Windows partition, shares the Windows install's
-          # saves and settings.ini, reuses its downloaded runtimes, and mirrors the launch options
-          # the Windows launcher derives from its launcher-config.json, for a like-for-like comparison.
+          # saves and settings.ini, reuses its downloaded runtimes, and starts from the Windows
+          # launcher's options (C:\Games\VODKA\launcher-config.json) for a like-for-like comparison.
           custom.vodka = {
             gameExecutable = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX/game_scarlett_master.exe";
-            runArguments = [
-              "--console"
-              "series-x"
-              "--"
-              "-skipToIIS"
-            ];
+            runtimesDirectory = "/mnt/windows/Games/VODKA";
             environment = {
               # Expose DXVK-NVAPI so DLSS, Reflex and Streamline reach the NVIDIA driver.
               PROTON_ENABLE_NVAPI = "1";
               LARP_LINUX_DATA = "/mnt/windows/Games/VODKA/data";
-              LARP_DLSS_PATH = "/mnt/windows/Games/VODKA/dlss";
-              LARP_STREAMLINE_DIR = "/mnt/windows/Games/VODKA/streamline";
-              LARP_MFG_UNLOCKER = "/mnt/windows/Games/VODKA/mfg/MFGUnlocker.dll";
-              LARP_DLSS_INT8 = "auto-performance";
-              LARP_DLSS_INT8_DIR = "/mnt/windows/Games/VODKA/dlss-int8";
-              LARP_MNK_BINDINGS = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX/bindings.ini";
-              LARP_RESOLUTION = "3440x1440";
-              LARP_ULTRAWIDE = "1";
-              LARP_RT = "hardware";
-              LARP_SUBRENDER_WORKERS = "8";
-              LARP_LAZY_PIPELINES = "0";
-              LARP_PERF_OVERLAY = "0";
-              LARP_DS_TRIGGER_STRENGTH = "strong";
-              LARP_OVERLAY_THEME = "ember";
-              # Ultimate Edition and Vice City pack entitlements.
-              LARP_OWNED = "9PN4LLBR8RCH,9PLVSSH8849X";
-              LARP_LOG = "info";
+            };
+            launcherSettings = {
+              # Blank paths follow LARP_GAME_EXE, LARP_LINUX_DATA and the bundled runtime.
+              paths = {
+                gameDir = "";
+                larpExe = "";
+                dataDir = "";
+                cacheDir = "";
+                bindings = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX/bindings.ini";
+                shaderReplace = "";
+                modsDir = "";
+              };
+              # No pins: inherit settings.ini like Windows (Linux otherwise pins frame generation off).
+              linux = {
+                runner = "proton";
+                pins = { };
+              };
+              launch = {
+                console = "series-x";
+                resolution = "3440x1440";
+                skipIntro = true;
+                streamBudget = null;
+                cardBudget = null;
+                keptMipsMb = null;
+                ultimateEdition = true;
+                viceCityPack = true;
+                dlssPreset = "default";
+                dlssInt8 = "auto-performance";
+                rt = "hardware";
+                mipBias = null;
+                subrenderWorkers = 8;
+                lazyPipelines = false;
+                prepareMode = "full";
+                perfOverlay = false;
+                hidePipelineBanner = false;
+                autoMinimize = true;
+                gameLanguage = "auto";
+                ultrawide = true;
+                disableNativeMods = false;
+                allowTearing = true;
+                vsync = false;
+                asyncCompute = true;
+                weatherFix = false;
+                rainFix = false;
+                gpuCrashDiagnostics = false;
+                dsInput = "auto";
+                dsTriggers = true;
+                dsTriggerStrength = "strong";
+                dsLightbar = "dynamic";
+                dsHaptics = true;
+                dstorageCacheGb = null;
+                useMfgUnlocker = true;
+                mfgUnlocker = "";
+              };
+              theme = {
+                preset = "ember";
+                colors = { };
+              };
+              language = "auto";
+              rememberWindowState = true;
             };
           };
 
