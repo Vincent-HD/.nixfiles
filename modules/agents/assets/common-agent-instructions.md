@@ -4,6 +4,7 @@
 - Prefer Nix-managed configuration and packages over ad hoc local setup; use temporary Nix-backed tools for one-off diagnostics.
 - Keep communication concise and changes focused; avoid speculative abstractions.
 - Use iterative improvement passes when they directly improve tooling or startup performance.
+- Inside T3 Code, move a thread into a new worktree with the `t3_worktree_handoff` tool, never with `git worktree add` or `jj workspace add` in the shell: T3 only binds worktrees it creates, so a shell worktree leaves the thread's panels showing the root checkout.
 
 ## Codex and ChatGPT model defaults
 
