@@ -12,6 +12,16 @@
         portal.enable = true;
       };
 
+      # GTK backends must read settings directly while the portal dispatcher waits for them.
+      systemd.user.services.xdg-desktop-portal-gnome.serviceConfig.UnsetEnvironment = [
+        "GDK_DEBUG=portals"
+        "GTK_USE_PORTAL=1"
+      ];
+      systemd.user.services.xdg-desktop-portal-gtk.serviceConfig.UnsetEnvironment = [
+        "GDK_DEBUG=portals"
+        "GTK_USE_PORTAL=1"
+      ];
+
       # GVfs backs Trash and network locations (SFTP, SMB, WebDAV, NFS).
       services.gvfs.enable = true;
 

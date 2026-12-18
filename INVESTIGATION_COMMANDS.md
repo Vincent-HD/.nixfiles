@@ -146,6 +146,15 @@ journalctl -b -u nix-daemon.service -n 80 --no-pager
 
 ### Niri, DMS and audio
 
+For slow logins, compare user service durations with the boot timeline. Overlapping
+waits can reflect the same portal timeout.
+
+```bash
+systemd-analyze --user blame | head -20
+journalctl --user -b -o short-monotonic -u niri.service -u dms.service -u "xdg-desktop-portal*" --no-pager
+systemctl --user show-environment | grep -E "^(GDK_DEBUG|GTK_USE_PORTAL|XDG_CURRENT_DESKTOP)="
+```
+
 Check live window IDs and outputs before editing rules. DMS widget visibility
 depends on the focused screen. Use `wpctl` to check the selected audio devices.
 
