@@ -11,6 +11,7 @@ auto-imported by `import-tree`. The Linux host runs **KDE Plasma 6** on **NVIDIA
 
 ## Agent References
 
+- [Tool guide](docs/TOOLS.md) — check existing tools and adoption guidelines before adding a dependency.
 - `INVESTIGATION_COMMANDS.md` — reusable shell, eval, validation, and debugging command patterns
 - `.agents/skills/` — project-scoped Agent Skills discovered by Codex, Cursor, VS Code, and Claude Code's prompt hook
 - `.agents/skills/update-investigation-commands/SKILL.md` — project skill for maintaining the investigation command reference

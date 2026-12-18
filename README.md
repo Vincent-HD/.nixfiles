@@ -300,14 +300,13 @@ If you want to remove a feature, change the relevant host composition under `hos
 
 ## Extra Documentation
 
+- [Tool guide](docs/TOOLS.md) maps tasks to tools and records when to revisit candidates.
 - `AGENTS.md` documents repository conventions in more detail, especially for coding agents.
-- `INVESTIGATION_COMMANDS.md` collects useful commands for debugging, validation, and evaluation.
+- [Investigation commands](INVESTIGATION_COMMANDS.md) covers host validation, build failures and runtime diagnostics.
 - `docs/MACOS_MIGRATION.md` is the current live-inventory and application-ownership plan for the
   MacBook Pro.
-- `docs/COMMAND_LINE_OVERVIEW.html` is a visual map of the shared terminal environment.
 - `docs/WIFI_AUDIO_STREAMING.md` covers Android-to-desktop streaming and host setup.
 - `docs/UPDATE_COMMANDS.md` explains the update runner, the pinned-package conventions, and the holds.
-- `docs/NIX_CLI_CHEATSHEET.md` describes the repository's validation ladder and Nix tooling.
 
 ## Shared Agent Setup
 
