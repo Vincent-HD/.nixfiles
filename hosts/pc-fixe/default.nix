@@ -118,6 +118,9 @@ in
               # Gamescope's WSI layer fails to create swapchains on the proprietary NVIDIA driver;
               # without it the game presents through gamescope's Xwayland instead.
               ENABLE_GAMESCOPE_WSI = "0";
+              # DLSS frame generation fails under Proton here (NGX feature creation returns 0xbad00002
+              # every frame and the picture freezes), so override the shared settings.ini value.
+              LARP_FRAME_GENERATION = "off";
             };
             # VODKA stretches 16:9 across the 21:9 panel under Wine; gamescope pillarboxes it instead.
             gamescope = {
@@ -150,7 +153,7 @@ in
                 shaderReplace = "";
                 modsDir = "";
               };
-              # No pins: inherit settings.ini like Windows (Linux otherwise pins frame generation off).
+              # No pins: inherit settings.ini like Windows; LARP_FRAME_GENERATION above turns frame generation off.
               linux = {
                 runner = "proton";
                 pins = { };
