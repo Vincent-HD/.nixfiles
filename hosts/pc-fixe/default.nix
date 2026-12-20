@@ -115,6 +115,29 @@ in
               # VODKA caps shader compile workers at 8 on 32 GiB of RAM; 12 also uses the
               # 5800X's SMT threads while leaving headroom for ~1.5 GiB per worker.
               LARP_PIPELINE_WORKERS = "12";
+              # Gamescope's WSI layer fails to create swapchains on the proprietary NVIDIA driver;
+              # without it the game presents through gamescope's Xwayland instead.
+              ENABLE_GAMESCOPE_WSI = "0";
+            };
+            # VODKA stretches 16:9 across the 21:9 panel under Wine; gamescope pillarboxes it instead.
+            gamescope = {
+              enable = true;
+              arguments = [
+                "--nested-width"
+                "2560"
+                "--nested-height"
+                "1440"
+                "--output-width"
+                "3440"
+                "--output-height"
+                "1440"
+                "--nested-refresh"
+                "165"
+                "--scaler"
+                "fit"
+                "--fullscreen"
+                "--force-grab-cursor"
+              ];
             };
             launcherSettings = {
               # Blank paths follow LARP_GAME_EXE, LARP_LINUX_DATA and the bundled runtime.
@@ -134,8 +157,7 @@ in
               };
               launch = {
                 console = "series-x";
-                # Native ultrawide: Proton stretches a 16:9 fullscreen mode across the 21:9 panel.
-                resolution = "3440x1440";
+                resolution = "2560x1440";
                 skipIntro = true;
                 streamBudget = null;
                 cardBudget = null;
@@ -154,7 +176,7 @@ in
                 autoMinimize = true;
                 autoRuntimes = true;
                 gameLanguage = "auto";
-                ultrawide = true;
+                ultrawide = false;
                 disableNativeMods = false;
                 allowTearing = true;
                 vsync = false;

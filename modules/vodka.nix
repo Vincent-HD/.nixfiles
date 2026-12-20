@@ -27,9 +27,25 @@
         "SDL3.dll"
       ];
 
+      # Shadows umu-run for run.sh so only gameplay (--execute) starts inside gamescope;
+      # shader preparation and dry runs keep the plain runner.
+      gamescopeUmuRun = pkgs.writeShellApplication {
+        name = "umu-run";
+        text = ''
+          for argument in "$@"; do
+            if [ "$argument" = "--execute" ]; then
+              # gamescope comes from PATH so the NixOS capability wrapper is used when present.
+              exec gamescope ${lib.escapeShellArgs cfg.gamescope.arguments} -- ${lib.getExe' pkgs.umu-launcher "umu-run"} "$@"
+            fi
+          done
+          exec ${lib.getExe' pkgs.umu-launcher "umu-run"} "$@"
+        '';
+      };
+
       vodkaLauncher = pkgs.writeShellApplication {
         name = "vodka";
-        runtimeInputs = [
+        # The gamescope shim must precede umu-launcher so run.sh finds it first.
+        runtimeInputs = lib.optional cfg.gamescope.enable gamescopeUmuRun ++ [
           pkgs.bash
           pkgs.coreutils
           pkgs.gnugrep
@@ -95,6 +111,16 @@
           type = lib.types.attrsOf lib.types.str;
           default = { };
           description = "Extra LARP_* or Proton variables inherited by the launcher and the game.";
+        };
+
+        gamescope = {
+          enable = lib.mkEnableOption "running gameplay inside gamescope, for example to keep a 16:9 picture centred on an ultrawide monitor";
+
+          arguments = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = [ ];
+            description = "gamescope arguments placed before the game command.";
+          };
         };
 
         launcherSettings = lib.mkOption {
