@@ -97,11 +97,7 @@ in
             hm.wifiAudioStreaming
             hm.ghostty
             hm.tuyau
-            hm.pengvin
           ];
-
-          # Run the title dump straight from the Windows partition.
-          custom.pengvin.gameDirectory = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX";
 
           home.packages = [ inputs.self.packages.x86_64-linux.crosspipe ];
 
