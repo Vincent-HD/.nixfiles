@@ -134,7 +134,8 @@ in
               };
               launch = {
                 console = "series-x";
-                resolution = "2560x1440";
+                # Native ultrawide: Proton stretches a 16:9 fullscreen mode across the 21:9 panel.
+                resolution = "3440x1440";
                 skipIntro = true;
                 streamBudget = null;
                 cardBudget = null;
@@ -153,7 +154,7 @@ in
                 autoMinimize = true;
                 autoRuntimes = true;
                 gameLanguage = "auto";
-                ultrawide = false;
+                ultrawide = true;
                 disableNativeMods = false;
                 allowTearing = true;
                 vsync = false;
