@@ -162,11 +162,23 @@
         gamescope-lanczos = pkgs.callPackage ../packages/gamescope-lanczos {
           packageUpdater = packageUpdater;
         };
+        # Standalone recent GE-Proton directory for umu-run launchers such as VODKA.
+        ge-proton = pkgs.callPackage ../packages/ge-proton {
+          packageUpdater = packageUpdater;
+        };
         lsfg-vk = unfreePkgs.callPackage ../packages/lsfg-vk {
           packageUpdater = packageUpdater;
         };
         # Prebuilt tuyau release binaries, so the Rust workspace is never compiled locally.
         tuyau = pkgs.callPackage ../packages/tuyau {
+          packageUpdater = packageUpdater;
+        };
+        # VODKA portable runtime with its verified shader compiler, run through umu and Proton.
+        vodka = pkgs.callPackage ../packages/vodka {
+          packageUpdater = packageUpdater;
+        };
+        # VODKA's Tauri launcher built from the runtime's release tag.
+        vodka-launcher = pkgs.callPackage ../packages/vodka-launcher {
           packageUpdater = packageUpdater;
         };
         # Local Vicinae extension that asks the T3 Code server and renders the answer.

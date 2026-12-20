@@ -10,7 +10,10 @@
       hardware.graphics.enable = true;
       hardware.graphics.extraPackages = [ pkgs.nvidia-vaapi-driver ];
       services.xserver.videoDrivers = [ "nvidia" ];
-      hardware.nvidia.open = true;
+      # Use the proprietary kernel module: the 615/620 open module fails GPU VA mappings
+      # (intermapRegisterDmaMapping, then Xid 13/109) under vkd3d-proton titles such as VODKA
+      # (skuza-oss/vodka#1203), while 580 is too old for VODKA's DLSS 310.9 runtime.
+      hardware.nvidia.open = false;
 
       # Provide the local LACT daemon and GUI for controlled NVIDIA tuning.
       services.lact.enable = true;
