@@ -161,6 +161,13 @@
       url = "github:Vincent-HD/tuyau";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # PengVIn: native Linux runtime for the Xbox Series title dump. Upstream publishes only over
+    # Radicle; its seed node serves the repository over Git HTTP, so `nix flake update` follows main.
+    pengvin = {
+      url = "git+https://iris.radicle.network/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

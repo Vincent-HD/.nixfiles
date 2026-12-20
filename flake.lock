@@ -802,6 +802,28 @@
         "type": "github"
       }
     },
+    "pengvin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1797653824,
+        "narHash": "sha256-+ActWcf2rV1nOIIDdbHGiRLF94sw0rfBeuM0vv3Jc4s=",
+        "ref": "main",
+        "rev": "bd66bedcb0c35edd55cee7e90a3a0a9e207dce47",
+        "revCount": 25,
+        "type": "git",
+        "url": "https://iris.radicle.network/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://iris.radicle.network/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git"
+      }
+    },
     "quick-capture": {
       "flake": false,
       "locked": {
@@ -845,11 +867,33 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "noctalia": "noctalia",
+        "pengvin": "pengvin",
         "quick-capture": "quick-capture",
         "screen-capture-toolbar": "screen-capture-toolbar",
         "tokitoki": "tokitoki",
         "tuyau": "tuyau",
         "z-code": "z-code"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "pengvin",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797093872,
+        "narHash": "sha256-qGbmxE1eJOYSeCiJwKjpc6Szh4Fn/G4E13Gd55hGqew=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "screen-capture-toolbar": {
