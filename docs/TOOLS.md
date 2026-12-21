@@ -10,7 +10,7 @@ records when to reach for a tool and what would justify adding another one.
 | Find a terminal command or alias | Run `type -a <name>` in the active shell. | [Command-line module](../modules/command-line/default.nix) |
 | Try a CLI once | Run `, <command>` with comma, or `nix shell nixpkgs#<package> -c <command>` when the package is known. | [Comma configuration](../modules/comma.nix) |
 | Edit and check Nix | Use nil for editor diagnostics and nixfmt for formatting. Evaluate the affected hosts to catch module errors. | [Editor tools](../modules/coding/nix-tools.nix) and [validation commands](../INVESTIGATION_COMMANDS.md) |
-| Investigate a build or configuration | Start with `nix eval` for option values. Use `nom` to follow a build and `nvd` to compare system closures. | [Investigation commands](../INVESTIGATION_COMMANDS.md) |
+| Investigate a build or configuration | Start with `nix eval` for option values. Use `rom` to follow a build and `nvd` to compare system closures. | [Investigation commands](../INVESTIGATION_COMMANDS.md) |
 | Refresh pinned dependencies | Use `nix run .#update-pins` for upgrades. Use `-- --check` to check updater coverage and holds. | [Update guide](UPDATE_COMMANDS.md) |
 | Patch package sources | Use `patches` with local diffs or `fetchpatch`. Use `overrideAttrs` to extend an existing derivation and preserve its previous patches. | [Gamescope example](../packages/gamescope-lanczos/default.nix) |
 | Find an agent integration | Search the shared Executor catalog before adding an MCP server. Check registered skills for existing workflows. | [Agent skills](../modules/agents/skills.nix) |
@@ -36,8 +36,8 @@ statix check --config checks/statix.toml modules/niri.nix
 - **nix eval** checks the affected host graph. Evaluate both hosts for shared code.
   Follow the [validation steps](../INVESTIGATION_COMMANDS.md#does-the-configuration-evaluate)
   for focused checks, build plans and closure comparisons.
-- **nom** shows progress for long builds, e.g. `nom build --no-link .#gamescope-lanczos`.
-  The package is `nix-output-monitor`. **nvd** compares the result with the active system.
+- **rom** shows progress for long builds, e.g. `rom build .#gamescope-lanczos -- --no-link`.
+  `nh` uses its own renderer, not rom. **nvd** compares the result with the active system.
 - **nh** wraps host rebuilds. Reserve `nh os switch .#pc-fixe` and
   `nh darwin switch .#vincent-macbook-pro` for intentional activation on the corresponding host.
 

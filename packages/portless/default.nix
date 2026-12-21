@@ -9,13 +9,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "portless";
-  version = "0.18.1";
+  version = "0.19.0";
 
   # Portless publishes a self-contained npm package: the release tarball
   # contains the compiled CLI and has no runtime npm dependencies.
   src = fetchurl {
     url = "https://registry.npmjs.org/portless/-/portless-${finalAttrs.version}.tgz";
-    hash = "sha256-82LWgnCoR+gZO+lGwmxE7/DyZJ4zws/mCvE19xHgTKk=";
+    hash = "sha256-N0DHUs5mD9aFsT9eOLzNBDmz7pBB0rXeX/GgVz5K06g=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

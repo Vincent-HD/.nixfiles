@@ -15,7 +15,16 @@
         paths = [ pkgs.equibop ];
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
-          wrapProgram "$out/bin/equibop" --set DISABLE_LSFGVK 1
+          wrapProgram "$out/bin/equibop" \
+            --set DISABLE_LSFGVK 1 \
+            --prefix LD_LIBRARY_PATH : "${
+              lib.makeLibraryPath [
+                pkgs.libva
+                pkgs.libglvnd
+                pkgs.libpulseaudio
+              ]
+            }" \
+            --add-flags "--enable-features=WaylandWindowDecorations,VaapiOnNvidiaGPUs"
         '';
         meta.mainProgram = "equibop";
       };

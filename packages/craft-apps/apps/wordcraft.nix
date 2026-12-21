@@ -2,9 +2,9 @@
 {
   displayName = "WordCraft";
   description = "Open-source word processor";
-  version = "0.18.1";
+  version = "0.21.0";
   hashes = {
-    "linux-x86_64.tar.gz" = "sha256-MSoFfUbdgFl8EtzP0Ql84l7epAuqrrULy28BrBrrrbU=";
-    "macos-universal.dmg" = "sha256-ifbgqRD4rVqBXYAkx5Mk0gW1b80uBd7tAQ6QFvWBPew=";
+    "linux-x86_64.tar.gz" = "sha256-wlKKkqGO7Te9GUOTI8+G+2fQUIi1ye+SWlEFwum13ec=";
+    "macos-universal.dmg" = "sha256-4IY5uqHkXu0zQeSpG6s352tc+8JZ3YVr8ogaAmSCPPo=";
   };
 }

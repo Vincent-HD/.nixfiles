@@ -11,11 +11,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "lsfg-vk";
-  version = "2.0.0";
+  version = "2.1.0";
   # Upstream's archive contains both the x86_64 and i686 Vulkan layers.
   src = fetchurl {
     url = "https://builds.lsfg-vk.dev/lsfg-vk-${finalAttrs.version}.tar.xz";
-    hash = "sha256-CL2983OhEQIt+H2seqh+O1ZLuEH5YVUuPKhf6hK1qnQ=";
+    hash = "sha256-tAa67dB/5172Ov6km/iENGoMhc3jzNh/7cXaWpHxnLo=";
   };
   sourceRoot = ".";
   nativeBuildInputs = [

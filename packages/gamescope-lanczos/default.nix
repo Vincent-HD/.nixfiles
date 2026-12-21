@@ -102,6 +102,8 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     (lib.mesonBool "enable_gamescope" enableExecutable)
     (lib.mesonBool "enable_gamescope_wsi_layer" enableWsi)
+    # The vendored wlroots does not handle switch types added by newer libinput releases.
+    (lib.mesonBool "wlroots:werror" false)
   ];
 
   # Do not install the vendored wlroots/vkroots projects.

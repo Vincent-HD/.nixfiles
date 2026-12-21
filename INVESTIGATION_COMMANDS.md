@@ -130,6 +130,43 @@ nix derivation show "$pkg.src" | jaq '.derivations[].outputs.out'
 
 ## What differs on the running host?
 
+### NVIDIA video decoding in Electron
+
+Check driver support, then sample the decoder during playback. Identify the
+application by its GPU process's user data directory. Graphics activity alone
+does not establish hardware decoding.
+
+```bash
+vainfo --display drm --device /dev/dri/renderD128
+ps -eo pid,args | grep '[t]ype=gpu-process' | grep -oE '^[ ]*[0-9]+|--(user-data-dir|enable-features)=[^ ]+'
+nvidia-smi pmon -s u -c 10
+```
+
+If the driver works in the shell, trace a fresh launch with an isolated profile.
+Check for a successful open after any missing library paths.
+
+```bash
+profile=$(mktemp -d)
+strace -f -e openat -o "$profile/opens" "$app" --user-data-dir="$profile" --enable-logging=stderr
+grep -E 'libva(-drm)?\.so|_drv_video\.so|libnvcuvid\.so' "$profile/opens"
+```
+
+On pc-fixe, Equibop 3.3.4 uses Electron 45.3.4. A local WebRTC loopback
+with its Linux decode flags reproduced Chromium's [NVIDIA device exclusion](https://github.com/chromium/chromium/blob/156.0.8078.100/media/gpu/vaapi/vaapi_wrapper.cc#L130).
+Enabling `VaapiOnNvidiaGPUs` alone exposed a second problem. Electron could
+not load `libva.so.2`. Adding the library directory from `pkgs.libva` to the
+test process's `LD_LIBRARY_PATH` alongside that flag switched VP9 from
+`libvpx` to `ExternalDecoder (VaapiVideoDecoder)`. H.264, VP8 and AV1 also
+reported hardware decoding. Check inbound WebRTC stats for
+`decoderImplementation` and `powerEfficientDecoder` during a real call.
+The global Electron video decode status reported enabled even with software VP9.
+
+Test reception with a separate sender and compare the rendered colors with
+the source. Check the inbound RTP report’s `codecId` against the codec report’s
+`mimeType`. An empty codec preference list restores defaults.
+For capture, wait for the first video frame before stopping the tracks.
+Obtaining a track alone does not confirm the portal selection succeeded.
+
 ### Linux services and generations
 
 Compare the loaded unit, its drop-ins and this boot's logs. Omit `--user` for

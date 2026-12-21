@@ -40,7 +40,8 @@ The runner does not build packages: each host validates its own configuration wi
 2. **Selection.** An entry is skipped when it is listed under `holds` in
    `scripts/update-pins.json` (with its reason), or when it is an input whose URL in
    `flake.nix` names an exact commit (`pinned`: `nix flake update` cannot move it).
-3. **Inputs first.** All selected inputs are refreshed in one `nix flake update`.
+3. **Inputs first.** All selected inputs are refreshed in one `nix flake update`. GitHub calls,
+   including Nix's own, use `GITHUB_TOKEN` or the `gh auth login` session when available.
 4. **Packages.** Each package's `passthru.updateScript` runs, several at a time, with its
    output in a per-package log. Every script is built by `packageUpdater.script`
    (`packages/package-updater`), which:

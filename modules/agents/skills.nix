@@ -50,6 +50,9 @@
         jj-resplit-stack = ./assets/skills/jj-resplit-stack;
         # Conflicted rebase/merge: capture op id, oldest-first jj new + squash, running count.
         jj-solve-conflict = ./assets/skills/jj-solve-conflict;
+        # Large multi-agent work: read-only planner, cheap executors, one integrator.
+        # Snapshot of the astahmer/NOTREcode skill without its project-specific tooling.
+        plan-and-delegate = ./assets/skills/plan-and-delegate;
         reference-repository = ./assets/skills/reference-repository;
       };
     };

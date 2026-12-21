@@ -10,6 +10,10 @@
 
 - When creating a new Codex or ChatGPT thread, conversation, or delegated subagent, use GPT-6 Luna with max reasoning by default unless the user requests a different model or reasoning level.
 
+### Large multi-agent work
+
+Use the shared `plan-and-delegate` skill when work splits into four or more chunks with disjoint files, when several agents run in parallel on one repository, or when a long or quota-bound run must stay reviewable: a read-only planner writes the plan, cheaper executors each work in their own workspace, and one integrator lands the batch. Do smaller work inline.
+
 ### Jujutsu revisions
 
 Keep history as **one logical change per revision** when you *do* split, with conventional, why-focused descriptions. While implementing, keep nits, docs, and small extras on `@`; split only for a substantial new concern (ask if unsure). See `jj-auto-revise`.

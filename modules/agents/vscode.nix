@@ -41,11 +41,6 @@
         enable = true;
         package = null;
         profiles.default = {
-          extensions = [
-            pkgs.vscode-extensions.github.copilot
-            pkgs.vscode-extensions.github.copilot-chat
-          ];
-
           # Home Manager writes this to VS Code's user profile on Linux and macOS.
           userMcp = {
             servers = vscodeMcpServers;

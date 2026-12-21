@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { parseArgs } from "util";
 
 type Source = {
@@ -119,6 +120,15 @@ const syncSources = async () => {
 const oldVersion = await evalString("p: p.version");
 const requestedVersion = options["latest-version"] === undefined ? null : await latestVersion(options["latest-version"]);
 
+// A version bump without its hashes looks up to date to the next run, so undo it unless every step finished.
+const originalText = await Bun.file(packageFile).text();
+let finished = false;
+process.on("exit", () => {
+  if (!finished) writeFileSync(packageFile, originalText);
+});
+process.on("SIGINT", () => process.exit(130));
+process.on("SIGTERM", () => process.exit(143));
+
 await runVisible({
   command: [
     "nix-update",
@@ -134,6 +144,7 @@ await runVisible({
 
 const newVersion = await evalString("p: p.version");
 if (newVersion === oldVersion) {
+  finished = true;
   console.log(`${attr} is up to date (${oldVersion})`);
   process.exit(0);
 }
@@ -154,4 +165,5 @@ if (options["post-update"] !== undefined) {
   });
 }
 
+finished = true;
 console.log(`${attr}: ${oldVersion} -> ${newVersion}`);

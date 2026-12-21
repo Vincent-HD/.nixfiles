@@ -56,7 +56,12 @@ const createFixture = async (): Promise<Fixture> => {
 case "$*" in
   *builtins.currentSystem*) printf 'x86_64-linux' ;;
   "eval --json .#packages --apply"*) cat "${join(root, "packages.json")}" ;;
-  "flake update"*) shift 2; printf '%s\\n' "$*" >> "${flakeUpdateLog}" ;;
+  "flake update"*)
+    shift 2; printf '%s\\n' "$*" >> "${flakeUpdateLog}"
+    printf '%s' "$NIX_CONFIG" > "${join(root, "nix-config.log")}"
+    if [ -e "${join(root, "packages-after-update.json")}" ]; then
+      mv "${join(root, "packages-after-update.json")}" "${join(root, "packages.json")}"
+    fi ;;
   "build "*) ;;
   *) echo "unexpected nix call: $*" >&2; exit 64 ;;
 esac
@@ -73,6 +78,7 @@ const runUpdatePins = async (args: string[]) => {
       ...process.env,
       UPDATE_PINS_REPO_ROOT: fixture.root,
       GITHUB_TOKEN: "test",
+      NIX_CONFIG: "warn-dirty = false",
       PATH: `${fixture.fakeBin}${delimiter}${process.env.PATH ?? ""}`,
     },
     stdout: "pipe",
@@ -107,6 +113,37 @@ describe("update-pins", () => {
     expect(await readLog(fixture.packageLog)).toBe("--attr=lightjj\n");
     expect(result.stdout).toContain("skipped herdr (held: tag-pinned)");
     expect(result.stdout).toContain("skipped noctalia (pinned: pinned to a commit in flake.nix)");
+  });
+
+  test("runs the updater from the refreshed lock, not the path evaluated before it", async () => {
+    const staleUpdater = join(fixture.root, "collected-package-updater");
+    await writeFile(
+      join(fixture.root, "packages-after-update.json"),
+      await readFile(join(fixture.root, "packages.json"), "utf8"),
+    );
+    await writeFile(
+      join(fixture.root, "packages.json"),
+      JSON.stringify({
+        updater: staleUpdater,
+        allPackages: ["lightjj"],
+        packages: { lightjj: { command: [staleUpdater, "--attr=lightjj"] } },
+      }),
+    );
+
+    const result = await runUpdatePins([]);
+
+    expect(result.exitCode).toBe(0);
+    expect(await readLog(fixture.packageLog)).toBe("--attr=lightjj\n");
+  });
+
+  test("authenticates Nix to GitHub and keeps the caller's NIX_CONFIG", async () => {
+    const result = await runUpdatePins(["--inputs"]);
+
+    expect(result.exitCode).toBe(0);
+    expect(await readLog(join(fixture.root, "nix-config.log"))).toBe(
+      "warn-dirty = false\nextra-access-tokens = github.com=test",
+    );
+    expect(result.stdout + result.stderr).not.toContain("github.com=test");
   });
 
   test("fails the drift check for a package without the shared updater", async () => {

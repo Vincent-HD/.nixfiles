@@ -9,11 +9,11 @@ let
   finalAttrs = {
     pname = "curseforge";
     # Upstream versions carry a separate build number, as in CurseForge-<version>-<build>.AppImage.
-    version = "1.328.0-43478";
+    version = "1.341.0-45244";
 
     src = fetchurl {
       url = "https://curseforge.overwolf.com/electron/linux/CurseForge-${finalAttrs.version}.AppImage";
-      hash = "sha256-OSG5vHmY654luaHC+0gKb0Bdjxnn012z+rGqX5MX40w=";
+      hash = "sha256-iYfGsOB3AY+8DWA88r1py60K2Z/dv8dI1QUY49JfGkI=";
     };
 
     passthru = rec {

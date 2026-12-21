@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "burst-example",
+  "title": "Burst: two small fixes, one integrator",
+  "expectedBase": "<trunk commit id>",
+  "slices": [
+    {
+      "id": "readme-typos",
+      "title": "docs: fix the three README typos",
+      "touchset": ["README.md"],
+      "acceptance": "the three sentences read right and no link is broken",
+      "precheck": "pnpm exec oxfmt --check README.md"
+    },
+    {
+      "id": "date-parser",
+      "title": "fix: reject empty dates in the parser",
+      "touchset": ["src/date-parser.ts", "src/date-parser.test.ts"],
+      "acceptance": "an empty date returns the typed parse error",
+      "precheck": "pnpm exec oxlint src/date-parser.ts && pnpm exec vitest --run src/date-parser.test.ts"
+    }
+  ]
+}

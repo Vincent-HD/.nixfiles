@@ -16,17 +16,17 @@ let
   artifacts = {
     "aarch64-darwin" = {
       name = "lightjj-macos-arm64";
-      hash = "sha256-EejSS1x95/8AnSKrzNVR8mGAl8Vi65HSAXpGbVYUXvs=";
+      hash = "sha256-qng2uCZ9bi67ls6xv5o3KQfGuFeyUDlGqkC5c+qjsRA=";
     };
     "x86_64-linux" = {
       name = "lightjj-linux-x86_64";
-      hash = "sha256-lL92ES31t5qw3z47T0KtypfxPIt651RI3ykyI1QOyIg=";
+      hash = "sha256-p/6TZUGEoUGB78s/SBptllN5G8Inpdx1ArrHQxk3cpc=";
     };
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lightjj";
-  version = "1.42.0";
+  version = "1.46.0";
 
   src = finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system};
 

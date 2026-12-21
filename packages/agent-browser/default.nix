@@ -10,21 +10,21 @@ let
   artifacts = {
     "aarch64-darwin" = {
       suffix = "darwin-arm64";
-      hash = "sha256-t2Lmv7b1xUX150mv36I8eAzOWGvf+NT8+OYfnavh2cY=";
+      hash = "sha256-LQZvGNcV736J61vUAmzSombpUyyeHc0H/gGL34cYP8c=";
     };
     "x86_64-darwin" = {
       suffix = "darwin-x64";
-      hash = "sha256-0vn4HQ6gbQWNnBq4rLkwJ02tlwHQQIS2q+Kt4GYnhG0=";
+      hash = "sha256-i+39Ff/IIvFx6oNSctKvsFJEiey/EgTqTVLYyNzxfns=";
     };
     "x86_64-linux" = {
       suffix = "linux-x64";
-      hash = "sha256-03xyLXQkBV1/NSxL41qUJJ49xxKQZRbYLyZQ/OZ4nFQ=";
+      hash = "sha256-AqghKxHEWAfup3zuTdPNOU9bdXQQbTt/nSifwjuTRgM=";
     };
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "agent-browser";
-  version = "0.44.0";
+  version = "0.45.1";
 
   src = finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system};
 

@@ -14,25 +14,25 @@ let
   artifacts = {
     "x86_64-linux" = {
       name = "plannotator-linux-x64";
-      hash = "sha256-9AIcjEvDkPODFs8eVFM9KW/Wo68DP7KfDr9WD/W/sZk=";
+      hash = "sha256-FRYIQa6/YABsOiTK5E48bBVbGMGd+Ynbpx3BVRte/Fg=";
     };
     "aarch64-linux" = {
       name = "plannotator-linux-arm64";
-      hash = "sha256-jDmA++cRHZoNajmCu24lhHZWZrw2p039crisvNyNnAw=";
+      hash = "sha256-Sb3xlaWnVtIWVzRvDlY848hOPKAmU1QnQOi72bL3BYs=";
     };
     "x86_64-darwin" = {
       name = "plannotator-darwin-x64";
-      hash = "sha256-HpEzMic+7yVnx8LtM192hOEMZ7rXb9fNyhmjyiBRAC0=";
+      hash = "sha256-lWoaNK+wVfZ08qc3246LXk8cRU816Ob2PhtkNskibSs=";
     };
     "aarch64-darwin" = {
       name = "plannotator-darwin-arm64";
-      hash = "sha256-8j7EtPlhWHTM0jtdHnPQPl1Z+XxK1t0JgI3UNnxySUw=";
+      hash = "sha256-jiS/TpYi4ZwmxtUTVb3g/KQRQvwUfEX3HOnsHr6TqII=";
     };
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "plannotator";
-  version = "0.29.3";
+  version = "0.29.50";
 
   src = finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system};
 
@@ -71,7 +71,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
           owner = "backnotprop";
           repo = "plannotator";
           rev = "v${finalAttrs.version}";
-          hash = "sha256-5aL4Gcexgxlh2wXvrVb2Dh4vuHDC793z1NNduUdW9aY=";
+          hash = "sha256-DwXKiVK6QbXYFGdcmO7Z3NDyz/MCfvuzWPvrajpwjDQ=";
         };
       };
     updateScript = packageUpdater.script {

@@ -114,6 +114,28 @@ describe("update-package", () => {
     expect(await readFile(fixture.packageFile, "utf8")).toContain("sha256-DARWINOLD");
   });
 
+  test("restores the package file when a later step fails, so the next run retries", async () => {
+    const hook = join(fixture.root, "hook.ts");
+    await writeFile(hook, "process.exit(1);\n");
+    const before = await readFile(fixture.packageFile, "utf8");
+
+    const result = await runUpdatePackage({ latest: "2.0.0", extraArgs: [`--post-update=${hook}`] });
+
+    expect(result.exitCode).not.toBe(0);
+    expect(await readFile(fixture.packageFile, "utf8")).toBe(before);
+  });
+
+  test("restores the package file when interrupted", async () => {
+    const hook = join(fixture.root, "hook.ts");
+    await writeFile(hook, 'process.kill(process.ppid, "SIGINT");\nawait Bun.sleep(300);\n');
+    const before = await readFile(fixture.packageFile, "utf8");
+
+    const result = await runUpdatePackage({ latest: "2.0.0", extraArgs: [`--post-update=${hook}`] });
+
+    expect(result.exitCode).toBe(130);
+    expect(await readFile(fixture.packageFile, "utf8")).toBe(before);
+  });
+
   test("rejects a --file outside the flake source", async () => {
     await writeExecutable({ path: join(fixture.fakeBin, "nix-update"), content: nixUpdateScript("2.0.0") });
     const child = Bun.spawn([process.execPath, updatePackageScript, "--attr=demo", "--file=/tmp/default.nix"], {

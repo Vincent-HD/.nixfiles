@@ -6,16 +6,16 @@
   packageUpdater,
 }:
 let
-  version = "0.10.2";
+  version = "0.10.3";
   # Release asset and hash for each supported platform.
   artifacts = {
     "x86_64-linux" = {
       asset = "Handy_${version}_amd64.AppImage";
-      hash = "sha256-F8XxpKM/nExcI0oITMCq92bzpbYmYuAtcOURYYAKzhc=";
+      hash = "sha256-SuKFQhhq3I6MKiy7xI22sLJfzmE5GiTkTYCg2shaeJE=";
     };
     "aarch64-darwin" = {
       asset = "Handy_aarch64.app.tar.gz";
-      hash = "sha256-aSKZJSLmeSV8QyY7KVDy2YW5yrNbDeI7FzQMRvZ/Yxw=";
+      hash = "sha256-J4f6akv9ZFwgMHw8vh3OF9S7kG+EAOzEMMTVzI5I8Jc=";
     };
   };
   # Every platform's fetch, so one host can refresh all hashes.

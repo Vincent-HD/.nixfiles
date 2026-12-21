@@ -7,11 +7,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "equicord-prebuilt";
-  version = "2026-11-24";
+  version = "2026-12-15";
 
   src = fetchurl {
     url = "https://github.com/Equicord/Equicord/releases/download/${finalAttrs.version}/equibop.asar";
-    hash = "sha256-Up40cpBhhinXLVxs/comjMlywiVPKru3EYh+HH6LSEw=";
+    hash = "sha256-rxZ5WWqpdH3VgOJL4mr1BBmiEZUTHg1SYqSNErwClEc=";
   };
 
   nativeBuildInputs = [ asar ];

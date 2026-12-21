@@ -1,4 +1,6 @@
 references/
+# Agent Skill snapshots ship their own reference documents.
+!modules/agents/assets/skills/*/references/
 /result
 /result-*
 .DS_Store

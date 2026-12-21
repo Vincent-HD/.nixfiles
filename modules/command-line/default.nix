@@ -57,7 +57,6 @@
         pkgs.nh
         nrsPackage
         cliToolsPackage
-        pkgs.nix-output-monitor
         pkgs.nurl
         pkgs.nvd
         pkgs.onefetch
@@ -66,6 +65,7 @@
         pkgs.pik
         pkgs.procs
         pkgs.ripgrep
+        pkgs.rom
         pkgs.sad
         pkgs.sd
         pkgs.starship-jj

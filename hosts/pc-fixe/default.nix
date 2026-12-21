@@ -118,9 +118,8 @@ in
               # Gamescope's WSI layer fails to create swapchains on the proprietary NVIDIA driver;
               # without it the game presents through gamescope's Xwayland instead.
               ENABLE_GAMESCOPE_WSI = "0";
-              # DLSS frame generation fails under Proton here (NGX feature creation returns 0xbad00002
-              # every frame and the picture freezes), so override the shared settings.ini value.
-              LARP_FRAME_GENERATION = "off";
+              # MFG-Unlocker needs Proton’s CUDA bridge to initialize DLSS frame generation.
+              PROTON_NVIDIA_NVCUDA = "1";
             };
             # VODKA stretches 16:9 across the 21:9 panel under Wine; gamescope pillarboxes it instead.
             gamescope = {
@@ -153,7 +152,7 @@ in
                 shaderReplace = "";
                 modsDir = "";
               };
-              # No pins: inherit settings.ini like Windows; LARP_FRAME_GENERATION above turns frame generation off.
+              # Share the frame generator and multiplier with Windows through settings.ini.
               linux = {
                 runner = "proton";
                 pins = { };
@@ -168,7 +167,7 @@ in
                 ultimateEdition = true;
                 viceCityPack = true;
                 dlssPreset = "default";
-                dlssInt8 = "off";
+                dlssInt8 = "auto-performance";
                 rt = "hardware";
                 mipBias = null;
                 subrenderWorkers = 0;
@@ -180,12 +179,13 @@ in
                 autoRuntimes = true;
                 gameLanguage = "auto";
                 ultrawide = false;
+                noLetterbox = false;
                 disableNativeMods = false;
                 allowTearing = true;
                 vsync = false;
                 asyncCompute = true;
                 weatherFix = false;
-                rainFix = false;
+                rainFix = true;
                 gpuCrashDiagnostics = false;
                 dsInput = "auto";
                 dsTriggers = true;

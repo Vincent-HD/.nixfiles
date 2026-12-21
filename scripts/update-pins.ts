@@ -265,7 +265,7 @@ const runCaptured = async ({ command, root, logDirectory, name }: { command: Com
 
 const runInherited = async ({ command, root, name }: { command: Command; root: string; name: string }): Promise<Result> => {
   console.log(`\n==> ${name}\n$ ${command.join(" ")}`);
-  const child = Bun.spawn(command, { cwd: root, stdin: "inherit", stdout: "inherit", stderr: "inherit" });
+  const child = Bun.spawn(command, { cwd: root, env: process.env, stdin: "inherit", stdout: "inherit", stderr: "inherit" });
   const code = await child.exited;
   return code === 0 ? { name, status: "ok" } : { name, status: "failed", detail: `exit ${code}` };
 };
@@ -378,6 +378,12 @@ const updatePins = async (): Promise<number> => {
     const token = (await $`gh auth token`.quiet().nothrow().text()).trim();
     if (token !== "") process.env.GITHUB_TOKEN = token;
   }
+  // Nix ignores GITHUB_TOKEN; the environment keeps the token out of argv, logs, and nix.conf.
+  if (process.env.GITHUB_TOKEN) {
+    process.env.NIX_CONFIG = [process.env.NIX_CONFIG, `extra-access-tokens = github.com=${process.env.GITHUB_TOKEN}`]
+      .filter(Boolean)
+      .join("\n");
+  }
 
   // Inputs first: package updates evaluate the flake against the refreshed lock.
   if (inputNames.length > 0) {
@@ -390,13 +396,15 @@ const updatePins = async (): Promise<number> => {
     if (build.status === "failed") {
       results.push(build);
     } else {
+      // The updater's store path follows the lock, so commands read before the input update are stale.
+      const { packages } = inputNames.length > 0 ? await discoverPackages(root, system) : discovery;
       const logDirectory = await mkdtemp(join(tmpdir(), "update-pins-"));
       console.log(`\n==> ${packageEntries.length} package updates, ${options.jobs} at a time (logs: ${logDirectory})`);
       results.push(
         ...(await runPool({
           items: packageEntries,
           jobs: options.jobs,
-          worker: (entry) => runCaptured({ command: entry.command ?? [], root, logDirectory, name: entry.name }),
+          worker: (entry) => runCaptured({ command: packages[entry.name]?.command ?? [], root, logDirectory, name: entry.name }),
         })),
       );
     }

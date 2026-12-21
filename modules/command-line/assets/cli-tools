@@ -171,7 +171,7 @@ Nix & configuration|deadnix|Find unused Nix bindings|deadnix modules
 Nix & configuration|nil|Provide Nix language-server support to editors|nil --help
 Nix & configuration|nix|Build, inspect, and manage Nix flakes and stores|nix flake check
 Nix & configuration|nh|Run NixOS, Darwin, or Home Manager actions|nh os test
-Nix & configuration|nom|Render Nix build output in a compact readable view (nix-output-monitor)|nix build .#nixosConfigurations.pc-fixe.config.system.build.toplevel |& nom
+Nix & configuration|rom|Render Nix build output as a dependency tree with progress (rom)|rom build .#nixosConfigurations.pc-fixe.config.system.build.toplevel -- --no-link
 Nix & configuration|nurl|Generate Nix fetcher expressions from URLs|nurl https://github.com/NixOS/nixpkgs/archive/refs/heads/master.tar.gz
 Nix & configuration|nvd|Compare generations and show package changes|nvd diff /nix/var/nix/profiles/system-*
 Nix & configuration|statix|Lint Nix code and suggest improvements|statix check modules

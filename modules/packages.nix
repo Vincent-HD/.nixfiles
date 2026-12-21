@@ -39,7 +39,13 @@
           '';
       # Reuse the fork's package definition for both flake consumers and Home Manager.
       zCodePackage = import "${zCodeSource}/nix/default.nix" {
-        pkgs = pkgs;
+        # The fork builds pnpm 12.26 from the nixpkgs 12.9 recipe, whose CVE-2026-145650 patch
+        # 12.26 already contains; remove this once the fork clears `patches` itself.
+        pkgs = pkgs.extend (
+          _final: previous: {
+            pnpm_12 = previous.pnpm_12.override { patches = [ ]; };
+          }
+        );
         self = zCodeSource;
       };
 

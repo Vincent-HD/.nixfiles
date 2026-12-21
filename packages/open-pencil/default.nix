@@ -21,15 +21,15 @@ let
   artifacts = version: {
     "x86_64-linux" = {
       asset = "OpenPencil_${version}_amd64.deb";
-      hash = "sha256-fuxRsdxJUZWrTCp4N4TetZfQXI10zUZK860wa0TIXI0=";
+      hash = "sha256-wrJPDGkPm3/bfYYZ4cNItNmMNDkqX7F28Brkgenwd9o=";
     };
     "aarch64-darwin" = {
       asset = "OpenPencil_aarch64.app.tar.gz";
-      hash = "sha256-qNkOVzNcBReOJsk55hb1EtijMKO0G/bqCBPbr898sxU=";
+      hash = "sha256-Qx6NUow/PfQkfI2h5EDRuHbJDIpaobMANVbQDIj21xA=";
     };
     "x86_64-darwin" = {
       asset = "OpenPencil_x64.app.tar.gz";
-      hash = "sha256-fFcKocIOZ/93vF0NRmnGUa0vLPUNHP7/wkmvIr4XvQk=";
+      hash = "sha256-UixfFP0RQwFYb4KIH0gAqztDUw4HAaBKBbrP5xBYFrQ=";
     };
   };
 
@@ -38,7 +38,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-pencil";
-  version = "0.17.0";
+  version = "0.18.0";
 
   src = finalAttrs.passthru.sources.${stdenv.hostPlatform.system};
 

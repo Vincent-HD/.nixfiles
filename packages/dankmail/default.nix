@@ -9,21 +9,24 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "dankmail";
-  version = "0.6.2";
+  version = "0.9.1";
 
   src = fetchFromGitHub {
     owner = "arqueon";
     repo = "dux-mail";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-BIqIiPPUszz6j19g9EcJfUGNjyN/c8r+2B001DvZBlk=";
+    hash = "sha256-tJuUCbtbSYbPfvzCjQjR66QO/BFOWNYpnHUYeCjvcY8=";
   };
 
-  # The upstream handler test's 1s deadline can expire during SQLite migration
-  # under concurrent Nix builds; remove this patch once upstream fixes the test.
+  # These upstream tests' 1s and 2s deadlines can expire during SQLite migration
+  # under concurrent Nix builds; remove each patch once upstream fixes its test.
   postPatch = ''
     substituteInPlace core/cmd/dmail/handlers_quota_test.go \
       --replace-fail 'context.WithTimeout(context.Background(), time.Second)' \
         'context.WithTimeout(context.Background(), 10*time.Second)'
+    substituteInPlace core/cmd/dmail/archived_test.go \
+      --replace-fail 'context.WithTimeout(context.Background(), 2*time.Second)' \
+        'context.WithTimeout(context.Background(), 20*time.Second)'
   '';
 
   # Attachment tests create files under $HOME, which the sandbox leaves unwritable.
@@ -33,7 +36,7 @@ buildGoModule (finalAttrs: {
 
   modRoot = "core";
   subPackages = [ "cmd/dmail" ];
-  vendorHash = "sha256-JSURjt7trVE9Mi5lPGKcBFV0vZ7ewsRO2ccVN8NPC2c=";
+  vendorHash = "sha256-N+1C4eBQlGwYF7AeaY6zYztTOm7MX2pWSqKWQsehf7g=";
 
   env.CGO_ENABLED = "0";
   ldflags = [

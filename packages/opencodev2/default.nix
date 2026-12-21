@@ -10,17 +10,17 @@ let
   artifacts = {
     "aarch64-darwin" = {
       package = "cli-darwin-arm64";
-      hash = "sha512-r6PIZl5wqFxVYfVFjm2JK4uf1a3YT7FMEVTODJF/1hKe6wBdK7THzbAM1SSyuRuMnSkDb9+dd8xNOk9zQK6trg==";
+      hash = "sha256-CKfHrxNu8ZpmuuceA1P6jdBxcNnCo2ktBQj3SmIECiQ=";
     };
     "x86_64-linux" = {
       package = "cli-linux-x64";
-      hash = "sha512-FYQAnneVlLmqy862674vvRVkj8yHuZAFHJGV3UCGQxo8aKG58IHPKrspbxruVajnIEpb0t8PeO63H/oW4vJG5A==";
+      hash = "sha256-lSOlWc6u3wR548QeSrnB411K2Xm2PZOJJm6aGwZGOKU=";
     };
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "opencodev2";
-  version = "2.4.1";
+  version = "2.6.6";
 
   src = finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system};
 

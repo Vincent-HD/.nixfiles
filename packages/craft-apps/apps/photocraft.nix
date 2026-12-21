@@ -2,9 +2,9 @@
 {
   displayName = "PhotoCraft";
   description = "Open-source layered photo editor";
-  version = "0.23.1";
+  version = "0.24.6";
   hashes = {
-    "linux-x86_64.tar.gz" = "sha256-Q4Ou9noHzDcK0lCm7WABUgXT5sRj+vP/Sw9nuBeMz8g=";
-    "macos-universal.dmg" = "sha256-YGpSkXGIxl3HFwl4EYCg4yRODzt/QLL1uAFw6HNkQg0=";
+    "linux-x86_64.tar.gz" = "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=";
+    "macos-universal.dmg" = "sha256-JzdKNISTMABZJzysS49i3cLXMrlGuQvsQoIOtvgPIRc=";
   };
 }
