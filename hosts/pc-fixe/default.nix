@@ -127,6 +127,8 @@ in
               LARP_ALIAS_TILED = "force";
               # Overrides the saved 3x setting, whose test run hung the whole NVIDIA driver; 2x is stable.
               LARP_FRAME_GENERATION = "2x";
+              # 30 rendered frames per second, doubled by frame generation, cap the display at 60.
+              LARP_FRAME_RATE = "30";
             };
             # VODKA stretches 16:9 across the 21:9 panel under Wine; gamescope pillarboxes it instead.
             gamescope = {
