@@ -201,10 +201,30 @@
       "width": 50
     },
     {
-      "col": 4,
+      "col": 1,
       "enabled": true,
       "h": 1,
       "id": "idleInhibitor",
+      "row": 4,
+      "small": true,
+      "w": 1,
+      "width": 50
+    },
+    {
+      "col": 0,
+      "enabled": true,
+      "h": 1,
+      "id": "bluetooth",
+      "row": 4,
+      "small": true,
+      "w": 1,
+      "width": 50
+    },
+    {
+      "col": 4,
+      "enabled": true,
+      "h": 1,
+      "id": "audioOutput",
       "row": 1,
       "w": 4,
       "width": 50
@@ -213,26 +233,8 @@
       "col": 0,
       "enabled": true,
       "h": 1,
-      "id": "bluetooth",
-      "row": 2,
-      "w": 4,
-      "width": 50
-    },
-    {
-      "col": 4,
-      "enabled": true,
-      "h": 1,
-      "id": "audioOutput",
-      "row": 2,
-      "w": 4,
-      "width": 50
-    },
-    {
-      "col": 0,
-      "enabled": true,
-      "h": 1,
       "id": "audioInput",
-      "row": 3,
+      "row": 2,
       "w": 4,
       "width": 50
     },
@@ -241,43 +243,35 @@
       "enabled": true,
       "h": 1,
       "id": "nightMode",
+      "row": 2,
+      "w": 4,
+      "width": 50
+    },
+    {
+      "col": 2,
+      "enabled": true,
+      "h": 1,
+      "id": "darkMode",
+      "row": 4,
+      "small": true,
+      "w": 1,
+      "width": 50
+    },
+    {
+      "col": 0,
+      "enabled": true,
+      "h": 1,
+      "id": "builtin_tailscale",
       "row": 3,
       "w": 4,
       "width": 50
     },
     {
-      "col": 0,
-      "enabled": true,
-      "h": 1,
-      "id": "darkMode",
-      "row": 4,
-      "w": 4,
-      "width": 50
-    },
-    {
-      "col": 4,
-      "enabled": true,
-      "h": 1,
-      "id": "builtin_tailscale",
-      "row": 4,
-      "w": 4,
-      "width": 50
-    },
-    {
-      "col": 0,
+      "col": 5,
       "enabled": true,
       "h": 1,
       "id": "edit",
-      "row": 5,
-      "small": true,
-      "w": 1
-    },
-    {
-      "col": 7,
-      "enabled": true,
-      "h": 1,
-      "id": "settings",
-      "row": 5,
+      "row": 4,
       "small": true,
       "w": 1
     },
@@ -285,10 +279,27 @@
       "col": 6,
       "enabled": true,
       "h": 1,
-      "id": "power",
-      "row": 5,
+      "id": "settings",
+      "row": 4,
       "small": true,
       "w": 1
+    },
+    {
+      "col": 7,
+      "enabled": true,
+      "h": 1,
+      "id": "power",
+      "row": 4,
+      "small": true,
+      "w": 1
+    },
+    {
+      "col": 4,
+      "enabled": true,
+      "h": 1,
+      "id": "plugin_rebootToWindows",
+      "row": 3,
+      "w": 4
     }
   ],
   "currentThemeCategory": "registry",
