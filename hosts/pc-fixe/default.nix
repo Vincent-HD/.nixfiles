@@ -125,14 +125,13 @@ in
               LARP_ALIAS_SHARE = "1";
               # Handled by the vodka-exe patch: tiled texture heaps, which upstream only allows on Windows.
               LARP_ALIAS_TILED = "force";
-              # The 3x run hung the whole NVIDIA driver; keep frame generation off until that is fixed.
-              LARP_FRAME_GENERATION = "off";
+              # Overrides the saved 3x setting, whose test run hung the whole NVIDIA driver; 2x is stable.
+              LARP_FRAME_GENERATION = "2x";
             };
             # VODKA stretches 16:9 across the 21:9 panel under Wine; gamescope pillarboxes it instead.
             gamescope = {
               # Desktop services that hold VRAM and are not needed while playing.
               pausedServices = [
-                "sunshine.service"
                 "dms.service"
                 "vicinae.service"
               ];

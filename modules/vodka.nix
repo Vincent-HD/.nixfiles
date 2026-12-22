@@ -135,7 +135,7 @@
           pausedServices = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [ ];
-            example = [ "sunshine.service" ];
+            example = [ "dms.service" ];
             description = "User services stopped during gameplay to free VRAM, along with Handy, then restarted.";
           };
 
