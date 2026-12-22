@@ -97,7 +97,54 @@
           "id": "dankmailUnread"
         },
         "notificationButton",
-        "quickCapture"
+        "quickCapture",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "metrics": [
+            {
+              "device": "cpu",
+              "graph": false,
+              "on": true,
+              "vals": [
+                "usage"
+              ]
+            },
+            {
+              "device": "memory",
+              "graph": false,
+              "on": true,
+              "vals": [
+                "used"
+              ]
+            },
+            {
+              "device": "gpu:0000:2b:00.0",
+              "graph": false,
+              "on": true,
+              "vals": [
+                "usage"
+              ]
+            },
+            {
+              "device": "disk:nvme0n1",
+              "graph": false,
+              "on": true,
+              "vals": [
+                "space"
+              ]
+            },
+            {
+              "compact": true,
+              "device": "net",
+              "graph": false,
+              "on": true,
+              "vals": [
+                "down"
+              ]
+            }
+          ]
+        }
       ],
       "screenPreferences": [
         "all"
