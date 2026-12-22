@@ -108,6 +108,8 @@ in
           # launcher's options (C:\Games\VODKA\launcher-config.json) for a like-for-like comparison.
           custom.vodka = {
             gameExecutable = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX/game_scarlett_master.exe";
+            # The dump's own artwork, read from the game folder rather than copied into this repository.
+            gameIcon = "/mnt/windows/Games/GTA6.Xbox.v1.0.2.1-DUMP-FROM-MYXBOX/xbs_logo_480.png";
             runtimesDirectory = "/mnt/windows/Games/VODKA";
             environment = {
               # Expose DXVK-NVAPI so DLSS, Reflex and Streamline reach the NVIDIA driver.

@@ -27,6 +27,11 @@
         "SDL3.dll"
       ];
 
+      # The launcher's own icon, copied out so the whole source tree stays out of the system closure.
+      launcherIcon = pkgs.runCommand "vodka-launcher.png" { } ''
+        cp ${launcherPackage.src}/launcher/src-tauri/icons/icon.png "$out"
+      '';
+
       # Pauses VRAM-hungry desktop services until the game process exits, then restores them.
       gameMode = pkgs.writeShellApplication {
         name = "vodka-game-mode";
@@ -119,6 +124,12 @@
           description = "Absolute path to game_scarlett_master.exe or the folder that contains it.";
         };
 
+        gameIcon = lib.mkOption {
+          type = lib.types.str;
+          default = "applications-games";
+          description = "Icon name or absolute image path for the game's application menu entry.";
+        };
+
         runtimesDirectory = lib.mkOption {
           type = lib.types.nullOr lib.types.str;
           default = null;
@@ -172,18 +183,24 @@
           ''
         );
 
-        # Open the launcher, or start gameplay directly with its quick-play mode.
-        xdg.desktopEntries.vodka = {
-          name = "VODKA";
-          comment = "Configure and play through the VODKA compatibility layer";
-          exec = "vodka";
-          icon = "applications-games";
+        # Two application menu entries: one starts gameplay directly, the other opens the launcher.
+        xdg.desktopEntries.gta6 = {
+          name = "Grand Theft Auto VI";
+          comment = "Play through VODKA";
+          exec = "vodka --play";
+          icon = cfg.gameIcon;
           terminal = false;
           categories = [ "Game" ];
-          actions.play = {
-            name = "Play";
-            exec = "vodka --play";
-          };
+          settings.Keywords = "gta;gta6;gta 6;vodka;";
+        };
+        xdg.desktopEntries.vodka = {
+          name = "VODKA Launcher";
+          comment = "Configure the VODKA compatibility layer";
+          exec = "vodka";
+          icon = "${launcherIcon}";
+          terminal = false;
+          categories = [ "Game" ];
+          settings.Keywords = "gta;gta6;settings;";
         };
       };
     };
