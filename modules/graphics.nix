@@ -15,6 +15,31 @@
       # (skuza-oss/vodka#1203), while 580 is too old for VODKA's DLSS 310.9 runtime.
       hardware.nvidia.open = false;
 
+      # The driver keeps VRAM that Niri has freed unless its buffer reuse pool is disabled.
+      # https://github.com/YaLTeR/niri/blob/main/docs/wiki/Nvidia.md
+      environment.etc."nvidia/nvidia-application-profiles-rc.d/50-niri-vram.json".text = builtins.toJSON {
+        rules = [
+          {
+            pattern = {
+              feature = "procname";
+              matches = "niri";
+            };
+            profile = "Limit Free Buffer Pool On Wayland Compositors";
+          }
+        ];
+        profiles = [
+          {
+            name = "Limit Free Buffer Pool On Wayland Compositors";
+            settings = [
+              {
+                key = "GLVidHeapReuseRatio";
+                value = 0;
+              }
+            ];
+          }
+        ];
+      };
+
       # Provide the local LACT daemon and GUI for controlled NVIDIA tuning.
       services.lact.enable = true;
       # Keep the MSI curve in the source asset, but omit it from generated YAML because Nix
