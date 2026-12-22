@@ -111,7 +111,7 @@ Check the selected version and source before debugging a patch. For a nixpkgs
 package as configured on Linux, use e.g. `pkg="$linux.pkgs.hello"` instead.
 
 ```bash
-pkg=".#packages.$system.gamescope-lanczos"
+pkg=".#packages.$system.gamescope"
 nix eval --raw "$pkg.version"
 nix eval --raw "$pkg.src.outPath"
 nix derivation show "$pkg" | jaq '.derivations[] | {outputs, dependencies: (.inputs.drvs | keys)}'

@@ -165,7 +165,8 @@
         droidcam-client = pkgs.callPackage ../packages/droidcam-client {
           packageUpdater = packageUpdater;
         };
-        gamescope-lanczos = pkgs.callPackage ../packages/gamescope-lanczos {
+        # Valve release of gamescope, ahead of the locked nixpkgs.
+        gamescope = pkgs.callPackage ../packages/gamescope {
           packageUpdater = packageUpdater;
         };
         # Standalone recent GE-Proton directory for umu-run launchers such as VODKA.
