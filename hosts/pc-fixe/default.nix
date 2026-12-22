@@ -130,7 +130,12 @@ in
             };
             # VODKA stretches 16:9 across the 21:9 panel under Wine; gamescope pillarboxes it instead.
             gamescope = {
-              pauseBackgroundApps = true;
+              # Desktop services that hold VRAM and are not needed while playing.
+              pausedServices = [
+                "sunshine.service"
+                "dms.service"
+                "vicinae.service"
+              ];
               enable = true;
               arguments = [
                 "--nested-width"

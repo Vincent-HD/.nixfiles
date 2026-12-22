@@ -27,26 +27,32 @@
         "SDL3.dll"
       ];
 
+      # Pauses VRAM-hungry desktop services until the game process exits, then restores them.
+      gameMode = pkgs.writeShellApplication {
+        name = "vodka-game-mode";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.procps
+          pkgs.systemd
+        ];
+        text = builtins.readFile ./assets/vodka-game-mode.sh;
+      };
+
       # Shadows umu-run for run.sh so only gameplay (--execute) starts inside gamescope;
       # shader preparation and dry runs keep the plain runner.
       gamescopeUmuRun = pkgs.writeShellApplication {
         name = "umu-run";
-        runtimeInputs = lib.optionals cfg.gamescope.pauseBackgroundApps [
-          pkgs.systemd
-          pkgs.procps
-        ];
+        runtimeInputs = lib.optional (cfg.gamescope.pausedServices != [ ]) pkgs.systemd;
         text = ''
           for argument in "$@"; do
             if [ "$argument" = "--execute" ] && [ -z "''${VODKA_GAMESCOPE_SESSION:-}" ]; then
               # gamescope comes from PATH so the NixOS capability wrapper is used when present.
-              ${lib.optionalString cfg.gamescope.pauseBackgroundApps (
-                builtins.readFile ./assets/vodka-game-mode.sh
-              )}
-              gamescope ${lib.escapeShellArgs cfg.gamescope.arguments} -- ${lib.getExe' pkgs.umu-launcher "umu-run"} "$@"
-              ${lib.optionalString cfg.gamescope.pauseBackgroundApps ''
-                trap - EXIT
-                restore_background_apps
+              ${lib.optionalString (cfg.gamescope.pausedServices != [ ]) ''
+                # Free the desktop's VRAM while this shell, and so the game, is alive.
+                systemd-run --user --collect --quiet --unit=vodka-game-mode \
+                  ${lib.getExe gameMode} "$$" ${lib.escapeShellArgs cfg.gamescope.pausedServices} || true
               ''}
+              gamescope ${lib.escapeShellArgs cfg.gamescope.arguments} -- ${lib.getExe' pkgs.umu-launcher "umu-run"} "$@"
               exit 0
             fi
           done
@@ -126,7 +132,12 @@
         };
 
         gamescope = {
-          pauseBackgroundApps = lib.mkEnableOption "pause Sunshine and Handy during VODKA gameplay";
+          pausedServices = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = [ ];
+            example = [ "sunshine.service" ];
+            description = "User services stopped during gameplay to free VRAM, along with Handy, then restarted.";
+          };
 
           enable = lib.mkEnableOption "running gameplay inside gamescope, for example to keep a 16:9 picture centred on an ultrawide monitor";
 
