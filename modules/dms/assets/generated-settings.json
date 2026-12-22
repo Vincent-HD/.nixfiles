@@ -124,6 +124,7 @@
     }
   },
   "clockFormat": "HH:mm",
+  "controlCenterColumns": 8,
   "controlCenterWidgets": [
     {
       "col": 0,
