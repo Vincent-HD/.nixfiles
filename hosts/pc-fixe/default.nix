@@ -27,6 +27,7 @@ in
       nixos.sunshine
       nixos.spotifast
       nixos.gaming
+      nixos.vodkaSession
       nixos.lsfgVk
       nixos.gamingOptimization
       nixos.deskflow
@@ -120,9 +121,16 @@ in
               ENABLE_GAMESCOPE_WSI = "0";
               # MFG-Unlocker needs Proton’s CUDA bridge to initialize DLSS frame generation.
               PROTON_NVIDIA_NVCUDA = "1";
+              # Match the Windows launch script’s smaller shared texture heap.
+              LARP_ALIAS_SHARE = "1";
+              # Handled by the vodka-exe patch: tiled texture heaps, which upstream only allows on Windows.
+              LARP_ALIAS_TILED = "force";
+              # The 3x run hung the whole NVIDIA driver; keep frame generation off until that is fixed.
+              LARP_FRAME_GENERATION = "off";
             };
             # VODKA stretches 16:9 across the 21:9 panel under Wine; gamescope pillarboxes it instead.
             gamescope = {
+              pauseBackgroundApps = true;
               enable = true;
               arguments = [
                 "--nested-width"
@@ -167,7 +175,7 @@ in
                 ultimateEdition = true;
                 viceCityPack = true;
                 dlssPreset = "default";
-                dlssInt8 = "auto-performance";
+                dlssInt8 = "off";
                 rt = "hardware";
                 mipBias = null;
                 subrenderWorkers = 0;

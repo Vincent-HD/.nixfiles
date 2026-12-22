@@ -23,17 +23,17 @@
 # archive after v0.7.3, so it is built from the same release tag as the `vodka` runtime package.
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vodka-launcher";
-  version = "0.8.1";
+  version = "0.9.0-rc.2";
   src = fetchFromGitHub {
     owner = "skuza-oss";
     repo = "vodka";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/8QSZlN3JuqhYQcahHPtNdRjjYilKf0thsggLt9JeCY=";
+    hash = "sha256-xmweGCv82fOgn3NcJMI/avGwXoCnFk618bwWjMbX+Og=";
   };
 
   cargoRoot = "launcher/src-tauri";
   buildAndTestSubdir = "launcher/src-tauri";
-  cargoHash = "sha256-BjAMBVdxAbg5H+DOeMTK2SyvOCCyyIHRbGLdj43TDXQ=";
+  cargoHash = "sha256-nCvuhp3zZXBUMUMSyaHEuon2RMu9j9EPSuw5eRqIz0E=";
 
   pnpmRoot = "launcher";
   pnpmDeps = fetchPnpmDeps {

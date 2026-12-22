@@ -31,11 +31,23 @@
       # shader preparation and dry runs keep the plain runner.
       gamescopeUmuRun = pkgs.writeShellApplication {
         name = "umu-run";
+        runtimeInputs = lib.optionals cfg.gamescope.pauseBackgroundApps [
+          pkgs.systemd
+          pkgs.procps
+        ];
         text = ''
           for argument in "$@"; do
-            if [ "$argument" = "--execute" ]; then
+            if [ "$argument" = "--execute" ] && [ -z "''${VODKA_GAMESCOPE_SESSION:-}" ]; then
               # gamescope comes from PATH so the NixOS capability wrapper is used when present.
-              exec gamescope ${lib.escapeShellArgs cfg.gamescope.arguments} -- ${lib.getExe' pkgs.umu-launcher "umu-run"} "$@"
+              ${lib.optionalString cfg.gamescope.pauseBackgroundApps (
+                builtins.readFile ./assets/vodka-game-mode.sh
+              )}
+              gamescope ${lib.escapeShellArgs cfg.gamescope.arguments} -- ${lib.getExe' pkgs.umu-launcher "umu-run"} "$@"
+              ${lib.optionalString cfg.gamescope.pauseBackgroundApps ''
+                trap - EXIT
+                restore_background_apps
+              ''}
+              exit 0
             fi
           done
           exec ${lib.getExe' pkgs.umu-launcher "umu-run"} "$@"
@@ -114,6 +126,8 @@
         };
 
         gamescope = {
+          pauseBackgroundApps = lib.mkEnableOption "pause Sunshine and Handy during VODKA gameplay";
+
           enable = lib.mkEnableOption "running gameplay inside gamescope, for example to keep a 16:9 picture centred on an ultrawide monitor";
 
           arguments = lib.mkOption {

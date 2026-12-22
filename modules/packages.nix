@@ -9,6 +9,19 @@
         system = pkgs.stdenv.hostPlatform.system;
         config.allowUnfree = true;
       };
+      # The Microsoft SDK licence was accepted for cross-building VODKA; keep that scoped to this set.
+      windowsSdkPkgs = import inputs.nixpkgs {
+        system = pkgs.stdenv.hostPlatform.system;
+        config = {
+          allowUnfree = true;
+          microsoftVisualStudioLicenseAccepted = true;
+        };
+      };
+      vodkaExe = windowsSdkPkgs.callPackage ../packages/vodka-exe {
+        rust-bin = inputs.rust-overlay.lib.mkRustBin { } pkgs;
+        windows-sdk = windowsSdkPkgs.pkgsCross.x86_64-windows.windows.sdk;
+        packageUpdater = packageUpdater;
+      };
       # Keep the CUDA-enabled stress tool reproducible without enabling CUDA support for every package.
       cudaPkgs = import inputs.nixpkgs {
         system = pkgs.stdenv.hostPlatform.system;
@@ -180,9 +193,12 @@
         tuyau = pkgs.callPackage ../packages/tuyau {
           packageUpdater = packageUpdater;
         };
+        # vodka.exe rebuilt from source with the patch that saves texture memory under Wine.
+        vodka-exe = vodkaExe;
         # VODKA portable runtime with its verified shader compiler, run through umu and Proton.
         vodka = pkgs.callPackage ../packages/vodka {
           packageUpdater = packageUpdater;
+          vodka-exe = vodkaExe;
         };
         # VODKA's Tauri launcher built from the runtime's release tag.
         vodka-launcher = pkgs.callPackage ../packages/vodka-launcher {

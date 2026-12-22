@@ -5,6 +5,7 @@
   libarchive,
   cabextract,
   packageUpdater,
+  vodka-exe,
 }:
 let
   # Microsoft Windows SDK cabinet holding the x64 d3dcompiler_47.dll that VODKA's linux/setup.sh
@@ -18,11 +19,11 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "vodka";
-  version = "0.8.1";
+  version = "0.9.0-rc.2";
   # The portable Windows release carries vodka.exe, shader replacements, and the linux/ wrappers.
   src = fetchurl {
     url = "https://github.com/skuza-oss/vodka/releases/download/v${finalAttrs.version}/vodka-win64.zip";
-    hash = "sha256-4SvTWqkn7yKCXmrhMLhfg95muvBr9uhpx1Xw02Yt4EA=";
+    hash = "sha256-C4gmq0H1u+AwDf6RQqHOJngmB1z/vV3QkZPQhsYhcwY=";
   };
   nativeBuildInputs = [
     libarchive
@@ -42,6 +43,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p "$out"
     cp -r . "$out/"
+    # Use the patched executable; it must match the archive's shaders, so refuse mixed versions.
+    [ "$version" = "${vodka-exe.version}" ] || { echo "vodka-exe is ${vodka-exe.version}, expected $version"; exit 1; }
+    install -m 644 ${vodka-exe}/bin/vodka.exe "$out/vodka.exe"
     # Place the verified shader compiler beside vodka.exe, as `linux/setup.sh --install-compiler` would.
     cabextract -q -L -F ${shaderCompilerMember} -d "$TMPDIR" ${shaderCompilerCabinet}
     echo "${shaderCompilerSha256}  $TMPDIR/${shaderCompilerMember}" | sha256sum -c -
