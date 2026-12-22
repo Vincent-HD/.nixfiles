@@ -204,11 +204,10 @@ nix eval .#nixosConfigurations.pc-fixe.config.system.build.toplevel.drvPath --ra
 
 - **nix-cachyos-kernel**: keep the input on the `release` branch and do not make its nixpkgs
   follow this repository; upstream pins its own nixpkgs for binary-cache hits. After an update,
-  check the default and `stock` kernels and that the NVIDIA and CPUID modules follow them:
+  check the kernel and that the NVIDIA and CPUID modules follow it:
 
   ```bash
   nix eval --raw '.#nixosConfigurations.pc-fixe.config.boot.kernelPackages.kernel.name'
-  nix eval --raw '.#nixosConfigurations.pc-fixe.config.specialisation.stock.configuration.boot.kernelPackages.kernel.name'
   ```
 
 - **nix-gaming**: only the standalone `platformOptimizations` module is imported; review it

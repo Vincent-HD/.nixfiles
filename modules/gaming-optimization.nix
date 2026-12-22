@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   config.flake.modules.nixos.gamingOptimization =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     {
       # Import only nix-gaming's sysctl module; its optional game and Wine packages remain unused.
       imports = [ inputs.nix-gaming.nixosModules.platformOptimizations ];
@@ -35,14 +35,8 @@
       # Enable the four SteamOS platform sysctls provided by nix-gaming.
       programs.steam.platformOptimizations.enable = true;
 
-      # Use the tested x86-64-v3 CachyOS kernel as the normal boot entry. It is compatible with
+      # Use the tested x86-64-v3 CachyOS kernel as the only boot kernel. It is compatible with
       # this host's Zen 3 CPU.
       boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-x86_64-v3";
-
-      # Keep an explicitly named stock-kernel entry in the same generation for rollback without
-      # changing the rest of the gaming configuration.
-      specialisation.stock.configuration = {
-        boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
-      };
     };
 }
