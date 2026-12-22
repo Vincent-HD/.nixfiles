@@ -1,7 +1,7 @@
 {
   "holds": {
     "dms": "Moved by the dms-prebuilt updater so the QML modules always match the released CLI",
-    "herdr": "Tag-pinned in flake.nix; choose and test a new release tag before refreshing the lock",
+    "pnpm-prebuilt": "Matches the packageManager field of the z-code fork; bump the version and both hashes together with the fork",
     "z-code": "Reviewed fork commit in flake.nix; bump the revision only after reviewing the fork",
     "z-code-source": "Built from the z-code flake input",
     "open-pencil-mcp": "Updated by the open-pencil updater to stay on the app's release",

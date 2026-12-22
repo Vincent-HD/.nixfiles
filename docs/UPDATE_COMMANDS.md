@@ -167,15 +167,6 @@ nix flake update <input>
 - **Before switching**: close T3 and back up `~/.t3`; restore that backup with the previous
   package when rolling back. Both hosts install `.#z-code`, and its wrapper disables in-app updates.
 
-### herdr
-
-The URL selects a release tag. Change the tag in `flake.nix`, then refresh the lock entry and
-verify both host package sets:
-
-```bash
-nix flake update herdr
-```
-
 ### dms
 
 The `dms` input (QML and modules) must match the `dms-prebuilt` CLI release, so it is held and

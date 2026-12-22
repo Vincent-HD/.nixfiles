@@ -172,6 +172,16 @@ in
             };
           };
 
+          # Control Center tile that reboots once into the Windows entry that
+          # systemd-boot detects automatically.
+          rebootToWindows = {
+            src = ./plugins/reboot-to-windows;
+            settings = {
+              bootEntry = "auto-windows";
+              systemctlPath = "${pkgs.systemd}/bin/systemctl";
+            };
+          };
+
           # Declarative launcher for the local web-service registry beside the plugin.
           serviceHub = {
             src = ./plugins/service-hub;

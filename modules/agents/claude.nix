@@ -9,10 +9,6 @@
     }:
     let
       executorPackage = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.executor;
-      # Match the common agent setup's test-free RTK build on Darwin.
-      rtk = pkgs.rtk.overrideAttrs (_previousAttrs: {
-        doCheck = false;
-      });
       projectSkills = pkgs.writeShellApplication {
         name = "claude-project-skills";
         runtimeInputs = [
@@ -33,17 +29,6 @@
         skills = config.custom.agentSetup.skills;
         settings = {
           pluginConfigs."cc-plugin-agents-md@builtin".options.instructionFiles = "claude-md-and-agents-md";
-          hooks.PreToolUse = [
-            {
-              matcher = "Bash";
-              hooks = [
-                {
-                  type = "command";
-                  command = "${lib.getExe rtk} hook claude";
-                }
-              ];
-            }
-          ];
           hooks.UserPromptSubmit = [
             {
               hooks = [

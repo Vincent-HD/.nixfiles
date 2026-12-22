@@ -9,19 +9,6 @@
         system = pkgs.stdenv.hostPlatform.system;
         config.allowUnfree = true;
       };
-      # The Microsoft SDK licence was accepted for cross-building VODKA; keep that scoped to this set.
-      windowsSdkPkgs = import inputs.nixpkgs {
-        system = pkgs.stdenv.hostPlatform.system;
-        config = {
-          allowUnfree = true;
-          microsoftVisualStudioLicenseAccepted = true;
-        };
-      };
-      vodkaExe = windowsSdkPkgs.callPackage ../packages/vodka-exe {
-        rust-bin = inputs.rust-overlay.lib.mkRustBin { } pkgs;
-        windows-sdk = windowsSdkPkgs.pkgsCross.x86_64-windows.windows.sdk;
-        packageUpdater = packageUpdater;
-      };
       # Keep the CUDA-enabled stress tool reproducible without enabling CUDA support for every package.
       cudaPkgs = import inputs.nixpkgs {
         system = pkgs.stdenv.hostPlatform.system;
@@ -50,13 +37,14 @@
             mkdir -p "$out"
             cp -R ${zCodeSource}/. "$out/"
           '';
+      pnpmPrebuilt = pkgs.callPackage ../packages/pnpm-prebuilt { };
       # Reuse the fork's package definition for both flake consumers and Home Manager.
       zCodePackage = import "${zCodeSource}/nix/default.nix" {
-        # The fork builds pnpm 12.26 from the nixpkgs 12.9 recipe, whose CVE-2026-145650 patch
-        # 12.26 already contains; remove this once the fork clears `patches` itself.
+        # The fork compiles its own pnpm 12.26 because the nixpkgs 12.9 rejects its lockfile. Ignore
+        # its override arguments and hand it the official binary instead.
         pkgs = pkgs.extend (
-          _final: previous: {
-            pnpm_12 = previous.pnpm_12.override { patches = [ ]; };
+          _final: _previous: {
+            pnpm_12 = lib.makeOverridable (_arguments: pnpmPrebuilt) { };
           }
         );
         self = zCodeSource;
@@ -178,30 +166,17 @@
         droidcam-client = pkgs.callPackage ../packages/droidcam-client {
           packageUpdater = packageUpdater;
         };
-        # Valve release of gamescope, ahead of the locked nixpkgs.
-        gamescope = pkgs.callPackage ../packages/gamescope {
-          packageUpdater = packageUpdater;
-        };
-        # Standalone recent GE-Proton directory for umu-run launchers such as VODKA.
-        ge-proton = pkgs.callPackage ../packages/ge-proton {
-          packageUpdater = packageUpdater;
-        };
         lsfg-vk = unfreePkgs.callPackage ../packages/lsfg-vk {
+          packageUpdater = packageUpdater;
+        };
+        # Official pnpm 12 binary used to build z-code.
+        pnpm-prebuilt = pnpmPrebuilt;
+        # Prebuilt Spotifast release binaries, ahead of nixpkgs and without a local Rust build.
+        spotifast = pkgs.callPackage ../packages/spotifast {
           packageUpdater = packageUpdater;
         };
         # Prebuilt tuyau release binaries, so the Rust workspace is never compiled locally.
         tuyau = pkgs.callPackage ../packages/tuyau {
-          packageUpdater = packageUpdater;
-        };
-        # vodka.exe rebuilt from source with the patch that saves texture memory under Wine.
-        vodka-exe = vodkaExe;
-        # VODKA portable runtime with its verified shader compiler, run through umu and Proton.
-        vodka = pkgs.callPackage ../packages/vodka {
-          packageUpdater = packageUpdater;
-          vodka-exe = vodkaExe;
-        };
-        # VODKA's Tauri launcher built from the runtime's release tag.
-        vodka-launcher = pkgs.callPackage ../packages/vodka-launcher {
           packageUpdater = packageUpdater;
         };
         # Local Vicinae extension that asks the T3 Code server and renders the answer.

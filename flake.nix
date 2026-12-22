@@ -71,12 +71,6 @@
     # requires the exact nixpkgs revision used for its prebuilt kernel cache.
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    # Official Rust toolchains with the Windows MSVC standard library, for packages/vodka-exe.
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -86,11 +80,6 @@
       url = "github:idursun/jjui";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
-    };
-
-    herdr = {
-      url = "github:ogulcancelik/herdr/v0.7.3";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     niri = {
@@ -109,12 +98,16 @@
     dankcalendar = {
       url = "github:AvengeMedia/dankcalendar";
       inputs.nixpkgs.follows = "nixpkgs";
+      # Share one Qt runtime build with DMS.
+      inputs.dux-qt-runtime.follows = "dms/dux-qt-runtime";
     };
 
     # DMS's greetd login screen, currently the 1.6 release line.
     dank-greeter = {
       url = "github:AvengeMedia/dank-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
+      # Share one Qt runtime build with DMS.
+      inputs.dux-qt-runtime.follows = "dms/dux-qt-runtime";
     };
 
     # Pinned screen capture toolbar: photo and GPU-backed video recording from

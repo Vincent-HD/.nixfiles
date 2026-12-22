@@ -46,7 +46,7 @@
         pkgs.fnm
         pkgs.glow
         pkgs.gping
-        inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+        pkgs.herdr
         pkgs.hyperfine
         # Inshellisense provides the active shell autocomplete integration.
         inshellisensePackage

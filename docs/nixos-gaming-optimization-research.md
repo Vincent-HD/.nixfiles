@@ -47,9 +47,7 @@ The local nixpkgs currently provides `linux-zen`, `ananicy-cpp`, and `ananicy-ru
 
 ## Gamescope package
 
-The host's `programs.gamescope` package, Steam's Gamescope launch environment, and the Gamescope session all use Valve's Gamescope 3.17.3 from [`packages/gamescope`](../packages/gamescope/default.nix), which reuses the nixpkgs recipe with a newer source. Releases before 3.17.2 signal a buffer's release point on every pointer warp, which froze the picture in VODKA as soon as the mouse moved ([upstream fix](https://github.com/ValveSoftware/gamescope/commit/9de20ffeb2c71f99169ccec4e3d831582af94aa6)). Return to `pkgs.gamescope` once the locked nixpkgs has 3.17.2 or later.
-
-This replaced the Gamescope Lanczos fork, so its `-F lanczos` filters and `GAMESCOPE_WSI_HIDE_PRESENT_WAIT_EXT` workaround are no longer available.
+The host's `programs.gamescope` package, Steam's Gamescope launch environment, and the Gamescope session all use the nixpkgs `gamescope`.
 
 ## Important conflict to avoid
 

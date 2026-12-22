@@ -1,14 +1,14 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   username = config.flake.username;
 in
 {
-  # Home Manager side: Spotifast, the lightweight native Spotify client from nixpkgs.
+  # Home Manager side: Spotifast, the lightweight native Spotify client, from its release binaries.
   # Playback needs Spotify Premium. The built-in player tops out at 320 kbps.
   config.flake.modules.homeManager.spotifast =
     { pkgs, ... }:
     {
-      home.packages = [ pkgs.spotifast ];
+      home.packages = [ inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.spotifast ];
     };
 
   config.flake.modules.nixos.spotifast =

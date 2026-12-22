@@ -2,18 +2,11 @@
 {
   config.flake.modules.homeManager.agentCommon =
     {
-      pkgs,
       lib,
       config,
       ...
     }:
     let
-      # rtk 0.43.0's own test suite denies two unused-code warnings on Darwin.
-      # Its release binary builds successfully, so skip only that broken test phase.
-      rtk = pkgs.rtk.overrideAttrs (_previousAttrs: {
-        doCheck = false;
-      });
-
       skillFiles = lib.mapAttrs' (
         name: source:
         lib.nameValuePair ".agents/skills/${name}" {
@@ -38,23 +31,12 @@
 
       config = {
         home = {
-          packages = [
-            rtk
-          ];
-
           file = skillFiles // {
             # Keep the complete shared guidance available to every AGENTS-aware client.
             "AGENTS.md".text = commonAgentInstructions;
 
-            # Codex also receives RTK's official awareness document; RTK has no
-            # programmatic Codex hook.
-            ".codex/AGENTS.md".text = ''
-              ${commonAgentInstructions}
-
-              @${config.home.homeDirectory}/.codex/RTK.md
-            '';
-            ".codex/RTK.md".source = "${rtk.src}/hooks/codex/rtk-awareness.md";
-
+            # Codex reads its own global instructions path.
+            ".codex/AGENTS.md".text = commonAgentInstructions;
           };
         };
       };

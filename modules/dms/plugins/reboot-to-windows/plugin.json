@@ -1,0 +1,18 @@
+{
+  "id": "rebootToWindows",
+  "name": "Reboot to Windows",
+  "description": "Control Center tile that reboots straight into Windows once",
+  "version": "1.0.0",
+  "author": "vincent",
+  "icon": "desktop_windows",
+  "component": "./RebootToWindowsWidget.qml",
+  "permissions": [
+    "settings_read",
+    "process"
+  ],
+  "type": "widget",
+  "capabilities": [
+    "control-center"
+  ],
+  "requires_dms": ">=2.0.0"
+}

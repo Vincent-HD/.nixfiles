@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   config.flake.modules.nixos.gaming =
     { pkgs, config, ... }:
@@ -102,23 +101,6 @@
           echo "Installed $proton_name. Fully restart Steam, then choose it in the game's Compatibility settings."
         '';
       };
-
-      # Use the pinned Valve release for both the compositor and its optional Vulkan WSI layer.
-      # Only referenced by passthru.updateScript.
-      packageUpdater = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.package-updater;
-      gamescopePackage = pkgs.callPackage ../packages/gamescope {
-        packageUpdater = packageUpdater;
-      };
-      gamescopeWsi = pkgs.callPackage ../packages/gamescope {
-        packageUpdater = packageUpdater;
-        enableExecutable = false;
-        enableWsi = true;
-      };
-      gamescopeWsi32 = pkgs.pkgsi686Linux.callPackage ../packages/gamescope {
-        packageUpdater = packageUpdater;
-        enableExecutable = false;
-        enableWsi = true;
-      };
     in
     {
       # Keep the module available for manual game-session activation without loading it at boot.
@@ -132,28 +114,15 @@
         extraCompatPackages = [ pkgs.proton-ge-bin ];
         # Steam launch options need Gamescope available inside Steam's runtime environment.
         extraPackages = [
-          gamescopePackage
+          pkgs.gamescope
           pkgs.mangohud
         ];
         # GameScope runs Steam inside a dedicated compositor session.
-        gamescopeSession = {
-          enable = true;
-          # Load the WSI layer for games launched in the dedicated session.
-          env.ENABLE_GAMESCOPE_WSI = "1";
-        };
+        gamescopeSession.enable = true;
       };
 
-      # Use the pinned Valve release instead of the older nixpkgs Gamescope.
-      programs.gamescope = {
-        enable = true;
-        package = gamescopePackage;
-        # Register the matching WSI layer below instead of the older nixpkgs one.
-        enableWsi = false;
-      };
-
-      # Expose the matching WSI layer to both 64-bit and 32-bit Vulkan applications.
-      hardware.graphics.extraPackages = [ gamescopeWsi ];
-      hardware.graphics.extraPackages32 = [ gamescopeWsi32 ];
+      # GameScope is the compositor used for Steam Deck-style fullscreen gaming sessions.
+      programs.gamescope.enable = true;
 
       programs.gamemode.enable = true;
 

@@ -12,7 +12,7 @@ records when to reach for a tool and what would justify adding another one.
 | Edit and check Nix | Use nil for editor diagnostics and nixfmt for formatting. Evaluate the affected hosts to catch module errors. | [Editor tools](../modules/coding/nix-tools.nix) and [validation commands](../INVESTIGATION_COMMANDS.md) |
 | Investigate a build or configuration | Start with `nix eval` for option values. Use `rom` to follow a build and `nvd` to compare system closures. | [Investigation commands](../INVESTIGATION_COMMANDS.md) |
 | Refresh pinned dependencies | Use `nix run .#update-pins` for upgrades. Use `-- --check` to check updater coverage and holds. | [Update guide](UPDATE_COMMANDS.md) |
-| Patch package sources | Use `patches` with local diffs or `fetchpatch`. Use `overrideAttrs` to extend an existing derivation and preserve its previous patches. | [Gamescope example](../packages/gamescope/default.nix) |
+| Patch package sources | Use `patches` with local diffs or `fetchpatch`. Use `overrideAttrs` to extend an existing derivation and preserve its previous patches. | [Dankmail example](../packages/dankmail/default.nix) |
 | Find an agent integration | Search the shared Executor catalog before adding an MCP server. Check registered skills for existing workflows. | [Agent skills](../modules/agents/skills.nix) |
 | Find a local web UI | Open Service Hub. Keep API and MCP endpoints out of its registry. | [Service registry](../modules/dms/plugins/service-hub/services.json) |
 
@@ -36,7 +36,7 @@ statix check --config checks/statix.toml modules/niri.nix
 - **nix eval** checks the affected host graph. Evaluate both hosts for shared code.
   Follow the [validation steps](../INVESTIGATION_COMMANDS.md#does-the-configuration-evaluate)
   for focused checks, build plans and closure comparisons.
-- **rom** shows progress for long builds, e.g. `rom build .#gamescope -- --no-link`.
+- **rom** shows progress for long builds, e.g. `rom build .#dankmail -- --no-link`.
   `nh` uses its own renderer, not rom. **nvd** compares the result with the active system.
 - **nh** wraps host rebuilds. Reserve `nh os switch .#pc-fixe` and
   `nh darwin switch .#vincent-macbook-pro` for intentional activation on the corresponding host.
@@ -72,7 +72,7 @@ table on adoption, or remove it when the need disappears.
 
 **Revisit when** a pending upstream fix would otherwise require copying a NixOS,
 Home Manager or nix-darwin module, or maintaining a fork of a flake input.
-The existing Gamescope patches already fit the standard package workflow.
+The existing package patches already fit the standard package workflow.
 
 **Trial** the smallest affected module or flake with a pinned diff. Check relative
 imports and evaluate the affected hosts with `--option allow-import-from-derivation false`
