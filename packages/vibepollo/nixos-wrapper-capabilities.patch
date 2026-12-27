@@ -1,0 +1,16 @@
+diff --git a/src/platform/linux/capability_sanitizer.h b/src/platform/linux/capability_sanitizer.h
+index c2fe517..57c5684 100644
+--- a/src/platform/linux/capability_sanitizer.h
++++ b/src/platform/linux/capability_sanitizer.h
+@@ -123,6 +123,11 @@ namespace platf::linux_security {
+     if (retained_count != static_cast<int>(sizeof(allowed) / sizeof(allowed[0]))) {
+       return fail(EPERM, "verifying both required permitted capabilities");
+     }
++    // NixOS security wrappers hand over capabilities through the ambient set, which also makes them
++    // effective and inheritable. Compare the permitted set only: cap_set_proc below clears the others.
++    if (cap_clear_flag(original, CAP_EFFECTIVE) != 0 || cap_clear_flag(original, CAP_INHERITABLE) != 0) {
++      return fail(errno, "reducing the wrapper capability set");
++    }
+     const int entry_comparison = cap_compare(original, sanitized);
+     if (entry_comparison != 0) {
+       return fail(entry_comparison < 0 ? errno : EPERM, "verifying the exact entry capability set");

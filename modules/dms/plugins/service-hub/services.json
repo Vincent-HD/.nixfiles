@@ -22,10 +22,10 @@
       "icon": "sports_esports",
       "services": [
         {
-          "id": "sunshine",
-          "name": "Sunshine",
+          "id": "vibepollo",
+          "name": "Vibepollo",
           "description": "Game streaming and remote desktop server",
-          "icon": "https://raw.githubusercontent.com/LizardByte/Sunshine/master/sunshine.svg",
+          "icon": "https://raw.githubusercontent.com/Nonary/Vibepollo/master/src_assets/common/assets/web/public/images/logo-apollo-45.png",
           "port": 47990,
           "url": "https://localhost:47990"
         }

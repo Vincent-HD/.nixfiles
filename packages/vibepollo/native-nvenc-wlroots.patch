@@ -1,0 +1,20 @@
+diff --git a/src/platform/linux/wlgrab.cpp b/src/platform/linux/wlgrab.cpp
+--- a/src/platform/linux/wlgrab.cpp
++++ b/src/platform/linux/wlgrab.cpp
+@@ -402,6 +402,16 @@ namespace wl {
+       return std::make_unique<platf::avcodec_encode_device_t>();
+     }
+ 
++    std::unique_ptr<platf::nvenc_encode_device_t> make_nvenc_encode_device(platf::pix_fmt_e pix_fmt) override {
++#ifdef SUNSHINE_BUILD_CUDA
++      if (mem_type == platf::mem_type_e::cuda) {
++        return cuda::make_nvenc_gl_encode_device(width, height, 0, 0, pix_fmt);
++      }
++#endif
++
++      return nullptr;
++    }
++
+     int dummy_img(platf::img_t *img) override {
+       // Empty images are recognized as dummies by the zero sequence number
+       return 0;

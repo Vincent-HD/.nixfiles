@@ -24,7 +24,7 @@ in
       nixos.duxFiles
       nixos.windowsMounts
       nixos.fonts
-      nixos.sunshine
+      nixos.vibepollo
       nixos.spotifast
       nixos.gaming
       nixos.lsfgVk

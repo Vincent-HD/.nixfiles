@@ -12,6 +12,7 @@ auto-imported by `import-tree`. The Linux host runs **KDE Plasma 6** on **NVIDIA
 ## Agent References
 
 - [Tool guide](docs/TOOLS.md) — check existing tools and adoption guidelines before adding a dependency.
+- [Vibepollo package notes](packages/vibepollo/README.md) — why each local fix exists and how to check if it is still needed; read before updating or debugging Vibepollo.
 - `INVESTIGATION_COMMANDS.md` — reusable shell, eval, validation, and debugging command patterns
 - `.agents/skills/` — project-scoped Agent Skills discovered by Codex, Cursor, VS Code, and Claude Code's prompt hook
 - `.agents/skills/update-investigation-commands/SKILL.md` — project skill for maintaining the investigation command reference
@@ -47,6 +48,7 @@ modules/
   spotifast/spotifast.nix              # Spotifast (HM) and Soloist LAN firewall rules (NixOS)
   bitwarden.nix                        # Bitwarden Desktop (HM)
   printing.nix                         # CUPS printing (NixOS)
+  vibepollo.nix                        # Vibepollo game stream host for Moonlight, run in the Niri session (NixOS)
   windows-mounts.nix                   # Windows / WSL mounts custom module (NixOS)
   curseforge.nix                       # CurseForge AppImage wrapper (HM)
   gparted.nix                          # GParted system package (NixOS)

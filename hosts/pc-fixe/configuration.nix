@@ -87,7 +87,7 @@
           "https://niri.cachix.org"
           # Rebuilt CachyOS kernel cache; the old Attic endpoint was compromised.
           "https://cache.lantian.pub/lantian"
-          # Official CUDA cache; covers CUDA-enabled builds such as Sunshine.
+          # Official CUDA cache; covers CUDA toolkits used to build Vibepollo.
           "https://cache.nixos-cuda.org"
         ];
         extra-trusted-public-keys = [
