@@ -10,10 +10,10 @@
       hardware.graphics.enable = true;
       hardware.graphics.extraPackages = [ pkgs.nvidia-vaapi-driver ];
       services.xserver.videoDrivers = [ "nvidia" ];
-      # Use the proprietary kernel module: the 615/620 open module fails GPU VA mappings
-      # (intermapRegisterDmaMapping, then Xid 13/109) under vkd3d-proton titles such as VODKA
-      # (skuza-oss/vodka#1203), while 580 is too old for VODKA's DLSS 310.9 runtime.
-      hardware.nvidia.open = false;
+      # Use NVIDIA's open kernel module, which PengVIn's NVK backend is written for.
+      # Set this back to false if a Proton title fails with Xid 13/109: the 615/620 open module
+      # failed GPU VA mappings under vkd3d-proton with VODKA (skuza-oss/vodka#1203).
+      hardware.nvidia.open = true;
 
       # The driver keeps VRAM that Niri has freed unless its buffer reuse pool is disabled.
       # https://github.com/YaLTeR/niri/blob/main/docs/wiki/Nvidia.md

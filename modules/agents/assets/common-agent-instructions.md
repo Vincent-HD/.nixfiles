@@ -45,6 +45,22 @@ run it temporarily with `comma` (for example, `, jq`) or use
 `nix run nixpkgs#jq -- <arguments>`. Do not install a tool globally just
 to complete a task.
 
+This applies to every tool, including common ones: never assume `python3` is
+installed, run `, python3`.
+
+When several packages provide a command, comma opens a menu, which fails in an
+agent shell with `Failed to open tty`. List the providers, then choose one
+with `fzf` in filter mode:
+
+```bash
+, -p python3
+COMMA_PICKER=fzf FZF_DEFAULT_OPTS='--filter=^python313.out$' , python3 --version
+```
+
+Comma remembers the choice, so later calls are just `, python3`. Add `-d` to
+choose again. The choice also applies to the user's own shell, so pick the
+standard package.
+
 ## Shared MCP catalog (Executor)
 
 MCP tools on this machine live in **Executor**, not in each editor. Claude Code, Cursor, Codex, OpenCode, and VS Code connect to that one catalog.

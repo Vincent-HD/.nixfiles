@@ -79,6 +79,17 @@ The remaining `postPatch` steps (web UI, packaging, and Boost) adapt the build t
   [#882](https://github.com/Nonary/Vibepollo/issues/882) and
   [#887](https://github.com/Nonary/Vibepollo/pull/887).
 
+## Mouse stuck on the right side of the screen
+
+- **Symptom:** with absolute mouse input, the pointer cannot reach the left part of the streamed screen.
+- **Cause:** the enabled outputs do not start at `x=0`. Vibepollo scales coordinates over a desktop measured
+  from 0, while Niri spreads them over the enabled outputs only. With just the NanoKVM screen on at `x=5360`,
+  the pointer stayed in the rightmost 26%. Sunshine had the same symptom.
+- **Check:** `niri msg outputs`; the leftmost enabled output must be at `0, 0`.
+- **Fix:** set `HDMI-A-1` to `x=0` in the DMS display profile `sunshine`, stored outside this repository in
+  `~/.config/DankMaterialShell/monitors.json`, then run `dms ipc call outputs setProfile sunshine`.
+  Reconnect the client afterwards.
+
 ## Testing an update
 
 A successful build and encoder probe do not prove that streaming works (see fix 1). Start a stream from

@@ -198,6 +198,12 @@
               // DMS display settings own monitor modes, scales, positions, and on/off state.
               include optional=true "dms/outputs.kdl"
 
+              // Fallback when the active DMS profile does not list the NanoKVM: leave a gap after the main
+              // monitors so the pointer cannot reach it. Niri uses the first match, so keep this after DMS.
+              output "HDMI-A-1" {
+                  position x=10000 y=0
+              }
+
               // Persistent destinations for DMS startup window rules.
               workspace "browser" {
                   open-on-output "DP-2"
